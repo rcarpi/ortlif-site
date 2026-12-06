@@ -29,10 +29,123 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://ortlif.com.br/assets/css/style.css?v=20261206-2">
     <style>
-        .artigo p, .artigo li { color: #b6c0d0; font-size: 16px; }
-        .artigo a { color: var(--blue); text-decoration: underline; }
-        .artigo img { display: block; width: 100%; max-width: 420px; height: auto; margin: 28px 0; border-radius: 12px; }
+/* Lista e artigo */
+.artigo p, .artigo li { color: #b6c0d0; font-size: 16px; }
+.artigo a { color: var(--blue); text-decoration: underline; }
+
+/* a entrada dos slides vem de fora da coluna: sem isto a página balança para o lado */
+.content-page.artigo { overflow-x: clip; }
+
+/* Artigo: texto à esquerda, slides do post à direita */
+.artigo-grade {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(280px, calc((100vh - 190px) * .8), 420px);
+    grid-template-areas: "cab slides" "corpo slides";
+    grid-template-rows: auto 1fr;
+    column-gap: clamp(32px, 5vw, 72px);
+    margin-top: -40px;
+}
+.artigo-cab { grid-area: cab; }
+.artigo-corpo { grid-area: corpo; }
+.content-page .artigo-cab > *, .content-page .artigo-corpo > * { max-width: 66ch; }
+.content-page .artigo-cab .data { margin: 0; font-size: 13px; color: #8d9bb0; }
+.content-page .artigo-cab h1 { max-width: 22ch; margin: 10px 0 18px; font-size: clamp(32px, 3.6vw, 48px); line-height: 1.12; letter-spacing: -1.5px; text-wrap: balance; }
+.content-page .artigo-cab .page-lead { margin: 0 0 8px; font-size: 18px; line-height: 1.7; color: #dbe2ee; }
+.content-page .artigo-corpo h2 { font-size: 22px; line-height: 1.35; text-wrap: balance; }
+.content-page .artigo-corpo p, .content-page .artigo-corpo li { font-size: 16px; line-height: 1.8; }
+
+.slides { grid-area: slides; align-self: start; position: sticky; top: 24px; min-width: 0; margin: 0; }
+.slides img { display: block; width: 100%; height: auto; }
+.slides > img, .trilho {
+    border: 1px solid rgba(150, 175, 220, .24);
+    border-radius: 14px;
+    box-shadow: 0 28px 70px rgba(0, 0, 0, .55), 0 0 80px rgba(45, 140, 255, .14);
+}
+.trilho { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; }
+.trilho img { flex: 0 0 100%; scroll-snap-align: start; scroll-snap-stop: always; user-select: none; }
+.carrossel.ativo .trilho { scrollbar-width: none; cursor: grab; }
+.carrossel.ativo .trilho::-webkit-scrollbar { display: none; }
+.carrossel.ativo .trilho.arrastando { cursor: grabbing; scroll-snap-type: none; }
+
+.controles { display: flex; align-items: center; justify-content: space-between; margin-top: 14px; font-size: 13px; color: #b6c0d0; font-variant-numeric: tabular-nums; }
+.controles[hidden] { display: none; }
+.controles button { width: 44px; height: 44px; border: 1px solid rgba(150, 175, 220, .35); border-radius: 50%; background: transparent; color: #fff; font: 24px/1 var(--font); cursor: pointer; transition: background-color .2s, border-color .2s, transform .1s; }
+.controles button:hover { background: rgba(45, 140, 255, .18); border-color: var(--blue); }
+.controles button:active { transform: scale(.92); }
+.controles button[aria-disabled="true"] { background: transparent; border-color: rgba(150, 175, 220, .2); opacity: .35; cursor: default; }
+.trilho:focus-visible, .controles button:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+
+@media (max-width: 960px) {
+    .artigo-grade { grid-template-columns: minmax(0, 1fr); grid-template-areas: "cab" "slides" "corpo"; margin-top: 0; }
+    .slides { position: static; width: min(100%, 420px); margin: 16px 0 8px; }
+}
+
+/* Uma sequência na abertura: texto, slides e uma "espiada" que mostra que há mais para o lado */
+@media (prefers-reduced-motion: no-preference) {
+    .trilho { scroll-behavior: smooth; }
+    .artigo-cab { animation: surgir .6s cubic-bezier(.2, .7, .2, 1) both; }
+    .slides { animation: encaixar .7s .12s cubic-bezier(.2, .7, .2, 1) both; }
+    .carrossel.ativo:not(.tocado) img { animation: espiar 1.2s 1.1s ease-in-out; }
+}
+@keyframes surgir { from { opacity: 0; transform: translateY(14px); } }
+@keyframes encaixar { from { opacity: 0; transform: translateX(36px) rotate(1.5deg); } }
+@keyframes espiar { 40%, 55% { transform: translateX(-56px); } }
     </style>
+<meta property="article:published_time" content="2026-12-06T19:00:00-03:00">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BlogPosting",
+   "@id": "https://ortlif.com.br/artigos/planilha-ou-sistema/#artigo",
+   "headline": "5 sinais de que a empresa precisa de um sistema, não de mais uma planilha",
+   "description": "Planilha resolve bem no começo. Veja cinco sinais de que ela virou o sistema da empresa e o que fazer antes de escolher uma ferramenta.",
+   "image": "https://ortlif.com.br/artigos/planilha-ou-sistema/capa.png",
+   "datePublished": "2026-12-06T19:00:00-03:00",
+   "inLanguage": "pt-BR",
+   "mainEntityOfPage": "https://ortlif.com.br/artigos/planilha-ou-sistema/",
+   "author": {
+    "@type": "Organization",
+    "@id": "https://ortlif.com.br/#organization",
+    "name": "ORTLIF",
+    "url": "https://ortlif.com.br/",
+    "logo": "https://ortlif.com.br/assets/brand/ortlif_simbolo.svg"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "@id": "https://ortlif.com.br/#organization",
+    "name": "ORTLIF",
+    "url": "https://ortlif.com.br/",
+    "logo": "https://ortlif.com.br/assets/brand/ortlif_simbolo.svg"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Início",
+     "item": "https://ortlif.com.br/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Artigos",
+     "item": "https://ortlif.com.br/artigos/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "5 sinais de que a empresa precisa de um sistema, não de mais uma planilha",
+     "item": "https://ortlif.com.br/artigos/planilha-ou-sistema/"
+    }
+   ]
+  }
+ ]
+}
+</script>
 </head>
 
 <body id="top">
@@ -48,10 +161,95 @@
     </header>
     <main class="content-page artigo">
         <div class="container">
-            <p class="eyebrow">ARTIGO · 06/12/2026</p>
+            <article class="artigo-grade">
+            <div class="artigo-cab">
+            <p class="data">Publicado em 06/12/2026</p>
             <h1>5 sinais de que a empresa precisa de um sistema, não de mais uma planilha</h1>
             <p class="page-lead">Planilha resolve bem no começo. Veja cinco sinais de que ela virou o sistema da empresa e o que fazer antes de escolher uma ferramenta.</p>
-            <img src="capa.png" alt="Planilha ajuda no começo. Quando vira o sistema da empresa, dá problema" width="1080" height="1350">
+            </div>
+            <figure class="slides carrossel">
+            <div class="trilho" tabindex="0" role="group" aria-roledescription="carrossel" aria-label="Slides do post"><img src="capa.png" alt="Planilha ajuda no começo. Quando vira o sistema da empresa, dá problema" width="1080" height="1350"><img src="slide-2.png" alt="Sinal 1: só uma pessoa sabe mexer" width="1080" height="1350"><img src="slide-3.png" alt="Sinal 2: o mesmo dado é digitado em mais de um lugar" width="1080" height="1350" loading="lazy"><img src="slide-4.png" alt="Sinal 3: fechar o mês exige conferir arquivos à mão" width="1080" height="1350" loading="lazy"><img src="slide-5.png" alt="Sinal 4: duas pessoas editam e uma versão apaga a outra" width="1080" height="1350" loading="lazy"><img src="slide-6.png" alt="Sinal 5: ninguém sabe quem alterou um valor" width="1080" height="1350" loading="lazy"><img src="slide-7.png" alt="Quantos sinais você reconhece? Responda com o número" width="1080" height="1350" loading="lazy"></div>
+            <div class="controles" hidden>
+            <button type="button" data-passo="-1" aria-label="Slide anterior">‹</button>
+            <span aria-live="polite">1 de 7</span>
+            <button type="button" data-passo="1" aria-label="Próximo slide">›</button>
+            </div>
+            </figure>
+            <script>
+(() => {
+  const caixa = document.querySelector(".carrossel");
+  if (!caixa) return;
+  const trilho = caixa.querySelector(".trilho");
+  const controles = caixa.querySelector(".controles");
+  const [voltar, avancar] = controles.querySelectorAll("button");
+  const contador = controles.querySelector("span");
+  const total = trilho.children.length;
+  const calmo = matchMedia("(prefers-reduced-motion: reduce)");
+  let alvo = 0, inicio = null, base = 0, espera, religar;
+
+  const posicao = () => Math.round(trilho.scrollLeft / trilho.clientWidth);
+  const marcar = (i) => {
+    contador.textContent = `${i + 1} de ${total}`;
+    voltar.setAttribute("aria-disabled", String(i === 0));
+    avancar.setAttribute("aria-disabled", String(i === total - 1));
+  };
+  const ir = (n) => {
+    alvo = Math.max(0, Math.min(total - 1, n));
+    trilho.scrollTo({ left: alvo * trilho.clientWidth, behavior: calmo.matches ? "auto" : "smooth" });
+  };
+  const tocar = () => caixa.classList.add("tocado");
+
+  controles.addEventListener("click", (e) => {
+    const botao = e.target.closest("button");
+    if (!botao) return;
+    tocar();
+    ir(alvo + Number(botao.dataset.passo));
+  });
+  trilho.addEventListener("keydown", (e) => {
+    const passo = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+    if (!passo) return;
+    e.preventDefault();
+    tocar();
+    ir(alvo + passo);
+  });
+  trilho.addEventListener("scroll", () => {
+    marcar(posicao());
+    clearTimeout(espera);
+    espera = setTimeout(() => { alvo = posicao(); }, 150);
+  }, { passive: true });
+
+  // arrastar com o mouse; no toque o navegador já desliza sozinho
+  trilho.addEventListener("pointerdown", (e) => {
+    tocar();
+    if (e.pointerType !== "mouse" || e.button !== 0) return;
+    clearTimeout(religar);
+    inicio = e.clientX;
+    base = trilho.scrollLeft;
+    trilho.setPointerCapture(e.pointerId);
+    trilho.classList.add("arrastando");
+  });
+  trilho.addEventListener("pointermove", (e) => {
+    if (inicio !== null) trilho.scrollTo({ left: base - (e.clientX - inicio), behavior: "instant" });
+  });
+  const soltar = (e) => {
+    if (inicio === null) return;
+    const andou = e.type === "pointerup" ? e.clientX - inicio : 0;
+    inicio = null;
+    ir(Math.round(base / trilho.clientWidth) + (Math.abs(andou) > 40 ? -Math.sign(andou) : 0));
+    // o encaixe só volta depois da animação, senão o navegador pula direto
+    religar = setTimeout(() => trilho.classList.remove("arrastando"), 500);
+  };
+  trilho.addEventListener("pointerup", soltar);
+  trilho.addEventListener("pointercancel", soltar);
+  trilho.addEventListener("dragstart", (e) => e.preventDefault());
+
+  caixa.classList.add("ativo");
+  controles.hidden = false;
+  alvo = posicao();
+  marcar(alvo);
+})();
+</script>
+            <div class="artigo-corpo">
             <p>Planilha resolve bem no começo. É barata, flexível e muita gente já sabe o básico. O problema aparece quando ela passa a ser o sistema da empresa, com pedidos, estoque e cobrança dependendo de arquivos que alguém precisa manter em ordem.</p>
             <h2>1. Só uma pessoa sabe mexer</h2>
             <p>As fórmulas cresceram, as abas se multiplicaram e os colegas têm medo de abrir o arquivo. Quando quem montou sai de férias, o trabalho para ou é feito às cegas.</p>
@@ -67,6 +265,8 @@
             <p>Antes de procurar software, desenhe o processo: quem registra a informação, quem usa, em que ordem e onde costuma dar errado. O desenho mostra se o caso pede um sistema novo, um ajuste no que a empresa já tem ou só uma organização do fluxo.</p>
             <p>Quantos desses sinais aparecem na sua empresa?</p>
             <p><a href="/artigos/">Ver todos os artigos</a></p>
+            </div>
+            </article>
         </div>
     </main>
     <footer class="footer">

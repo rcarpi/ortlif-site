@@ -15,6 +15,24 @@ A ORTLIF atua em engenharia de software, integração de sistemas, automação i
 - https://ortlif.com.br/servicos/automacao-inteligente/ — Automação de rotinas e fluxos de trabalho.
 - https://ortlif.com.br/servicos/cloud-e-evolucao/ — Arquitetura, modernização e sustentação de ambientes digitais.
 
+## Artigos
+- https://ortlif.com.br/artigos/prioridades-de-tecnologia-2027/ — 3 prioridades de tecnologia para planejar 2027. Três perguntas para definir prioridades sem um plano de 50 páginas: trabalho repetido, dados sem proteção e decisões sem número.
+- https://ortlif.com.br/artigos/o-que-e-mvp/ — O que é MVP. MVP é a versão mais simples que já resolve o problema principal e permite aprender com o uso real. Veja um exemplo e como definir o seu.
+- https://ortlif.com.br/artigos/perguntas-antes-de-contratar-software/ — 7 perguntas antes de contratar desenvolvimento de software. Responsável técnico, primeira entrega, código, mudanças de escopo, manutenção, dados e demonstração: o que perguntar antes de fechar.
+- https://ortlif.com.br/artigos/habitos-de-seguranca/ — 5 hábitos de segurança antes das festas. Backup testado, verificação em duas etapas, senhas únicas, acessos revisados e sistemas atualizados: um checklist para antes do recesso.
+- https://ortlif.com.br/artigos/backup-3-2-1/ — Backup 3-2-1: uma regra simples para não perder dados. Três cópias, dois tipos de armazenamento e uma cópia fora do local. Veja como aplicar e por que testar a restauração.
+- https://ortlif.com.br/artigos/nuvem-ou-servidor-proprio/ — Nuvem ou servidor próprio, em linguagem simples. Os dois guardam e executam os sistemas da empresa. Veja quem cuida do quê, quando cada um costuma fazer sentido e o que não muda.
+- https://ortlif.com.br/artigos/automacao-e-emprego/ — Automação tira o emprego de alguém? O que muda na rotina. A automação costuma assumir tarefas repetitivas. Veja o que muda na rotina da equipe e como conduzir o assunto sem gerar medo.
+- https://ortlif.com.br/artigos/lgpd-o-basico/ — LGPD, o básico. O que é a Lei Geral de Proteção de Dados, o que é dado pessoal e os cuidados de partida. Conteúdo informativo.
+- https://ortlif.com.br/artigos/o-que-automatizar-primeiro/ — Como escolher o que automatizar primeiro. Use um quadro de esforço e impacto para decidir por qual tarefa começar. Veja como avaliar cada eixo, com um exemplo.
+- https://ortlif.com.br/artigos/o-que-e-nuvem/ — O que é nuvem. Nuvem são computadores de outra empresa que você usa pela internet. Veja o que muda e o que continua sendo responsabilidade sua.
+- https://ortlif.com.br/artigos/5-tarefas-para-automatizar/ — 5 tarefas manuais que dá para automatizar hoje. Lembrete de cobrança, cópia de pedidos, respostas frequentes, relatório semanal e aviso de status: cinco candidatas a automação simples.
+- https://ortlif.com.br/artigos/sistemas-que-nao-conversam/ — Por que os sistemas da empresa não se conversam e o que isso custa. Quando os sistemas não trocam dados, alguém copia e cola entre eles. Veja por que isso acontece, o que custa e por onde começar.
+- https://ortlif.com.br/artigos/o-que-e-erp/ — O que é ERP. ERP reúne vendas, compras, estoque, financeiro e fiscal na mesma base de dados. Veja o que ele faz e o que avaliar antes de adotar.
+- https://ortlif.com.br/artigos/planilha-ou-sistema/ — 5 sinais de que a empresa precisa de um sistema, não de mais uma planilha. Planilha resolve bem no começo. Veja cinco sinais de que ela virou o sistema da empresa e o que fazer antes de escolher uma ferramenta.
+- https://ortlif.com.br/artigos/o-que-e-webhook/ — Webhook: o aviso automático entre sistemas. Webhook é a mensagem que um sistema envia a outro quando algo acontece. Veja a diferença para ficar consultando e os cuidados no uso.
+- https://ortlif.com.br/artigos/o-que-e-api/ — O que é API, explicado como um garçom. API é o jeito combinado de um sistema pedir algo a outro. Veja a comparação com o restaurante e onde isso aparece na empresa.
+
 ## Contato
 - E-mail: contato@ortlif.com.br
 - WhatsApp: https://wa.me/5511974890296

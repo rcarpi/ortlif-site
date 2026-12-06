@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#0B1220">
     <meta name="description"
-        content="Artigos da ORTLIF: tecnologia explicada sem jargão.">
+        content="Artigos da ORTLIF sobre integração, automação, nuvem, segurança de dados e escolha de software, explicados sem jargão.">
     <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
     <link rel="canonical" href="https://ortlif.com.br/artigos/">
     <title>Artigos | ORTLIF</title>
@@ -15,13 +15,13 @@
     <meta property="og:locale" content="pt_BR">
     <meta property="og:title" content="Artigos | ORTLIF">
     <meta property="og:description"
-        content="Artigos da ORTLIF: tecnologia explicada sem jargão.">
+        content="Artigos da ORTLIF sobre integração, automação, nuvem, segurança de dados e escolha de software, explicados sem jargão.">
     <meta property="og:url" content="https://ortlif.com.br/artigos/">
     <meta property="og:image" content="https://ortlif.com.br/assets/img/og-cover.jpg">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Artigos | ORTLIF">
     <meta name="twitter:description"
-        content="Artigos da ORTLIF: tecnologia explicada sem jargão.">
+        content="Artigos da ORTLIF sobre integração, automação, nuvem, segurança de dados e escolha de software, explicados sem jargão.">
     <meta name="twitter:image" content="https://ortlif.com.br/assets/img/og-cover.jpg">
     <link rel="icon" href="https://ortlif.com.br/assets/img/favicon.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -29,10 +29,204 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://ortlif.com.br/assets/css/style.css?v=20261206-2">
     <style>
-        .artigo p, .artigo li { color: #b6c0d0; font-size: 16px; }
-        .artigo a { color: var(--blue); text-decoration: underline; }
-        .artigo img { display: block; width: 100%; max-width: 420px; height: auto; margin: 28px 0; border-radius: 12px; }
+/* Lista e artigo */
+.artigo p, .artigo li { color: #b6c0d0; font-size: 16px; }
+.artigo a { color: var(--blue); text-decoration: underline; }
+
+/* a entrada dos slides vem de fora da coluna: sem isto a página balança para o lado */
+.content-page.artigo { overflow-x: clip; }
+
+/* Artigo: texto à esquerda, slides do post à direita */
+.artigo-grade {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(280px, calc((100vh - 190px) * .8), 420px);
+    grid-template-areas: "cab slides" "corpo slides";
+    grid-template-rows: auto 1fr;
+    column-gap: clamp(32px, 5vw, 72px);
+    margin-top: -40px;
+}
+.artigo-cab { grid-area: cab; }
+.artigo-corpo { grid-area: corpo; }
+.content-page .artigo-cab > *, .content-page .artigo-corpo > * { max-width: 66ch; }
+.content-page .artigo-cab .data { margin: 0; font-size: 13px; color: #8d9bb0; }
+.content-page .artigo-cab h1 { max-width: 22ch; margin: 10px 0 18px; font-size: clamp(32px, 3.6vw, 48px); line-height: 1.12; letter-spacing: -1.5px; text-wrap: balance; }
+.content-page .artigo-cab .page-lead { margin: 0 0 8px; font-size: 18px; line-height: 1.7; color: #dbe2ee; }
+.content-page .artigo-corpo h2 { font-size: 22px; line-height: 1.35; text-wrap: balance; }
+.content-page .artigo-corpo p, .content-page .artigo-corpo li { font-size: 16px; line-height: 1.8; }
+
+.slides { grid-area: slides; align-self: start; position: sticky; top: 24px; min-width: 0; margin: 0; }
+.slides img { display: block; width: 100%; height: auto; }
+.slides > img, .trilho {
+    border: 1px solid rgba(150, 175, 220, .24);
+    border-radius: 14px;
+    box-shadow: 0 28px 70px rgba(0, 0, 0, .55), 0 0 80px rgba(45, 140, 255, .14);
+}
+.trilho { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; }
+.trilho img { flex: 0 0 100%; scroll-snap-align: start; scroll-snap-stop: always; user-select: none; }
+.carrossel.ativo .trilho { scrollbar-width: none; cursor: grab; }
+.carrossel.ativo .trilho::-webkit-scrollbar { display: none; }
+.carrossel.ativo .trilho.arrastando { cursor: grabbing; scroll-snap-type: none; }
+
+.controles { display: flex; align-items: center; justify-content: space-between; margin-top: 14px; font-size: 13px; color: #b6c0d0; font-variant-numeric: tabular-nums; }
+.controles[hidden] { display: none; }
+.controles button { width: 44px; height: 44px; border: 1px solid rgba(150, 175, 220, .35); border-radius: 50%; background: transparent; color: #fff; font: 24px/1 var(--font); cursor: pointer; transition: background-color .2s, border-color .2s, transform .1s; }
+.controles button:hover { background: rgba(45, 140, 255, .18); border-color: var(--blue); }
+.controles button:active { transform: scale(.92); }
+.controles button[aria-disabled="true"] { background: transparent; border-color: rgba(150, 175, 220, .2); opacity: .35; cursor: default; }
+.trilho:focus-visible, .controles button:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+
+@media (max-width: 960px) {
+    .artigo-grade { grid-template-columns: minmax(0, 1fr); grid-template-areas: "cab" "slides" "corpo"; margin-top: 0; }
+    .slides { position: static; width: min(100%, 420px); margin: 16px 0 8px; }
+}
+
+/* Uma sequência na abertura: texto, slides e uma "espiada" que mostra que há mais para o lado */
+@media (prefers-reduced-motion: no-preference) {
+    .trilho { scroll-behavior: smooth; }
+    .artigo-cab { animation: surgir .6s cubic-bezier(.2, .7, .2, 1) both; }
+    .slides { animation: encaixar .7s .12s cubic-bezier(.2, .7, .2, 1) both; }
+    .carrossel.ativo:not(.tocado) img { animation: espiar 1.2s 1.1s ease-in-out; }
+}
+@keyframes surgir { from { opacity: 0; transform: translateY(14px); } }
+@keyframes encaixar { from { opacity: 0; transform: translateX(36px) rotate(1.5deg); } }
+@keyframes espiar { 40%, 55% { transform: translateX(-56px); } }
     </style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "CollectionPage",
+   "@id": "https://ortlif.com.br/artigos/#pagina",
+   "url": "https://ortlif.com.br/artigos/",
+   "name": "Artigos ORTLIF",
+   "description": "Artigos da ORTLIF sobre integração, automação, nuvem, segurança de dados e escolha de software, explicados sem jargão.",
+   "inLanguage": "pt-BR",
+   "isPartOf": {
+    "@id": "https://ortlif.com.br/#website"
+   },
+   "mainEntity": {
+    "@type": "ItemList",
+    "itemListElement": [
+     {
+      "@type": "ListItem",
+      "position": 1,
+      "url": "https://ortlif.com.br/artigos/prioridades-de-tecnologia-2027/",
+      "name": "3 prioridades de tecnologia para planejar 2027"
+     },
+     {
+      "@type": "ListItem",
+      "position": 2,
+      "url": "https://ortlif.com.br/artigos/o-que-e-mvp/",
+      "name": "O que é MVP"
+     },
+     {
+      "@type": "ListItem",
+      "position": 3,
+      "url": "https://ortlif.com.br/artigos/perguntas-antes-de-contratar-software/",
+      "name": "7 perguntas antes de contratar desenvolvimento de software"
+     },
+     {
+      "@type": "ListItem",
+      "position": 4,
+      "url": "https://ortlif.com.br/artigos/habitos-de-seguranca/",
+      "name": "5 hábitos de segurança antes das festas"
+     },
+     {
+      "@type": "ListItem",
+      "position": 5,
+      "url": "https://ortlif.com.br/artigos/backup-3-2-1/",
+      "name": "Backup 3-2-1: uma regra simples para não perder dados"
+     },
+     {
+      "@type": "ListItem",
+      "position": 6,
+      "url": "https://ortlif.com.br/artigos/nuvem-ou-servidor-proprio/",
+      "name": "Nuvem ou servidor próprio, em linguagem simples"
+     },
+     {
+      "@type": "ListItem",
+      "position": 7,
+      "url": "https://ortlif.com.br/artigos/automacao-e-emprego/",
+      "name": "Automação tira o emprego de alguém? O que muda na rotina"
+     },
+     {
+      "@type": "ListItem",
+      "position": 8,
+      "url": "https://ortlif.com.br/artigos/lgpd-o-basico/",
+      "name": "LGPD, o básico"
+     },
+     {
+      "@type": "ListItem",
+      "position": 9,
+      "url": "https://ortlif.com.br/artigos/o-que-automatizar-primeiro/",
+      "name": "Como escolher o que automatizar primeiro"
+     },
+     {
+      "@type": "ListItem",
+      "position": 10,
+      "url": "https://ortlif.com.br/artigos/o-que-e-nuvem/",
+      "name": "O que é nuvem"
+     },
+     {
+      "@type": "ListItem",
+      "position": 11,
+      "url": "https://ortlif.com.br/artigos/5-tarefas-para-automatizar/",
+      "name": "5 tarefas manuais que dá para automatizar hoje"
+     },
+     {
+      "@type": "ListItem",
+      "position": 12,
+      "url": "https://ortlif.com.br/artigos/sistemas-que-nao-conversam/",
+      "name": "Por que os sistemas da empresa não se conversam e o que isso custa"
+     },
+     {
+      "@type": "ListItem",
+      "position": 13,
+      "url": "https://ortlif.com.br/artigos/o-que-e-erp/",
+      "name": "O que é ERP"
+     },
+     {
+      "@type": "ListItem",
+      "position": 14,
+      "url": "https://ortlif.com.br/artigos/planilha-ou-sistema/",
+      "name": "5 sinais de que a empresa precisa de um sistema, não de mais uma planilha"
+     },
+     {
+      "@type": "ListItem",
+      "position": 15,
+      "url": "https://ortlif.com.br/artigos/o-que-e-webhook/",
+      "name": "Webhook: o aviso automático entre sistemas"
+     },
+     {
+      "@type": "ListItem",
+      "position": 16,
+      "url": "https://ortlif.com.br/artigos/o-que-e-api/",
+      "name": "O que é API, explicado como um garçom"
+     }
+    ]
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Início",
+     "item": "https://ortlif.com.br/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Artigos",
+     "item": "https://ortlif.com.br/artigos/"
+    }
+   ]
+  }
+ ]
+}
+</script>
 </head>
 
 <body id="top">
