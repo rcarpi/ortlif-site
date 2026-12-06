@@ -104,10 +104,17 @@
 
     const url = new URL(a.href, window.location.origin);
 
-    if (!url.pathname.startsWith("/servicos/")) return;
+    // âncoras da própria página (ex.: "#top") não são seleção de serviço
+    if (
+      !url.pathname.startsWith("/servicos/") ||
+      url.pathname === window.location.pathname
+    ) {
+      return;
+    }
 
     push("select_service", {
-      service_url: url.href
+      service_url: url.href,
+      service_name: url.pathname.split("/")[2]
     });
   });
 

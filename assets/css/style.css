@@ -747,12 +747,12 @@ a {
     }
 
     .hero-grid {
-        grid-template-columns: 1fr
+        grid-template-columns: minmax(0, 1fr)
     }
 
     .hero h1 {
-        font-size: 52px;
-        letter-spacing: -3px
+        font-size: clamp(34px, 11.5vw, 50px);
+        letter-spacing: -2px
     }
 
     .visual {
