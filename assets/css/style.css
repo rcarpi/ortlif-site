@@ -1061,7 +1061,8 @@ a {
     flex-wrap: wrap
 }
 
-.cookie-actions button {
+.cookie-actions button,
+.cookie-actions a {
     border: 1px solid #d3dbe7;
     border-radius: 5px;
     padding: 10px 14px;
@@ -1085,6 +1086,54 @@ a {
     font-size: 11px;
     color: #8490a0;
     margin-top: 9px
+}
+
+.content-page p a {
+    color: var(--blue);
+    text-decoration: underline
+}
+
+.consent-form {
+    max-width: 850px;
+    margin: 32px 0 24px
+}
+
+.consent-option {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    padding: 18px 0;
+    border-top: 1px solid rgba(255, 255, 255, .12);
+    color: #9aa7ba;
+    font-size: 14px;
+    line-height: 1.7;
+    cursor: pointer
+}
+
+.consent-option input {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    margin-top: 3px;
+    accent-color: var(--blue)
+}
+
+.consent-option strong {
+    display: block;
+    color: var(--gray)
+}
+
+.consent-form .cookie-actions {
+    margin-top: 12px
+}
+
+.consent-form .cookie-actions .accept {
+    background: var(--blue);
+    border-color: var(--blue)
+}
+
+.content-page #consent-status {
+    color: var(--gray)
 }
 
 .sr-only {
