@@ -35,6 +35,8 @@
 
 /* a entrada dos slides vem de fora da coluna: sem isto a página balança para o lado */
 .content-page.artigo { overflow-x: clip; }
+/* o cinza padrão do site fica fraco no fundo escuro */
+.content-page.artigo .page-lead { color: #b6c0d0; }
 
 /* Artigo: texto à esquerda, slides do post à direita */
 .artigo-grade {
@@ -48,7 +50,8 @@
 .artigo-cab { grid-area: cab; }
 .artigo-corpo { grid-area: corpo; }
 .content-page .artigo-cab > *, .content-page .artigo-corpo > * { max-width: 66ch; }
-.content-page .artigo-cab .data { margin: 0; font-size: 13px; color: #8d9bb0; }
+.content-page .artigo-cab .migalha { margin: 0; font-size: 13px; color: #8d9bb0; }
+.content-page .artigo-cab .meta { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 14px 0 0; font-size: 13px; color: #8d9bb0; }
 .content-page .artigo-cab h1 { max-width: 22ch; margin: 10px 0 18px; font-size: clamp(32px, 3.6vw, 48px); line-height: 1.12; letter-spacing: -1.5px; text-wrap: balance; }
 .content-page .artigo-cab .page-lead { margin: 0 0 8px; font-size: 18px; line-height: 1.7; color: #dbe2ee; }
 .content-page .artigo-corpo h2 { font-size: 22px; line-height: 1.35; text-wrap: balance; }
@@ -80,6 +83,69 @@
     .slides { position: static; width: min(100%, 420px); margin: 16px 0 8px; }
 }
 
+/* Botões e foco, na lista, no artigo e no 404 */
+.artigo [hidden] { display: none !important; }
+.content-page.artigo a.button { color: #fff; text-decoration: none; }
+.content-page.artigo a.secundario { border: 1px solid rgba(150, 175, 220, .35); }
+.content-page.artigo a.secundario:hover { border-color: var(--blue); }
+.artigo a:focus-visible, .artigo button:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+.leitura button, .resumo button { min-height: 44px; padding: 0 18px; border: 1px solid rgba(150, 175, 220, .35); border-radius: 4px; background: transparent; color: #fff; font: 600 13px var(--font); cursor: pointer; }
+.leitura button:hover, .resumo button:hover { border-color: var(--blue); background: rgba(45, 140, 255, .18); }
+
+/* Fim do artigo: marcar como lido e o que ler em seguida */
+.leitura { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: 40px 0 20px; font-size: 13px; color: #8d9bb0; }
+.seguir { margin-top: 24px; }
+.artigo a.proximo { display: flex; align-items: center; gap: 18px; padding: 14px; border: 1px solid rgba(150, 175, 220, .24); border-radius: 12px; text-decoration: none; transition: border-color .2s, background-color .2s; }
+.artigo a.proximo:hover { border-color: var(--blue); background: rgba(45, 140, 255, .08); }
+.proximo img { width: 76px; height: auto; border-radius: 6px; }
+.proximo small { display: block; font-size: 12px; color: #8d9bb0; }
+.proximo strong { display: block; margin-top: 4px; font-size: 17px; line-height: 1.4; color: var(--gray); }
+
+/* Lista: destaque, trilhas e cartões */
+.destaque { display: grid; grid-template-columns: minmax(0, 250px) minmax(0, 1fr); gap: clamp(20px, 4vw, 48px); align-items: center; margin: 34px 0 26px; padding: clamp(16px, 3vw, 30px); border: 1px solid rgba(150, 175, 220, .24); border-radius: 14px; background: rgba(45, 140, 255, .06); }
+.destaque img { display: block; width: 100%; height: auto; border-radius: 10px; }
+.content-page .destaque h2 { margin: 0 0 10px; font-size: 14px; color: #7db8ff; }
+.content-page .destaque .nome { margin: 0 0 12px; font-size: clamp(22px, 2.8vw, 34px); line-height: 1.25; font-weight: 600; color: var(--gray); text-wrap: balance; }
+.content-page .destaque .linha { max-width: 62ch; margin: 0 0 8px; }
+.content-page .destaque .tempo { margin: 0 0 20px; font-size: 13px; color: #8d9bb0; }
+.temas { display: flex; flex-wrap: wrap; gap: 10px; }
+.content-page.artigo .temas a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid rgba(150, 175, 220, .3); border-radius: 999px; font-size: 14px; color: var(--gray); text-decoration: none; }
+.content-page.artigo .temas a:hover { border-color: var(--blue); }
+.content-page .resumo { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: 22px 0 0; font-size: 14px; }
+
+.trilha { margin-top: 58px; }
+.trilha-cab { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 20px; }
+.content-page .trilha h2 { margin: 0; font-size: 24px; }
+.trilha .contagem { font-size: 13px; color: #8d9bb0; font-variant-numeric: tabular-nums; }
+.content-page .trilha > p { margin: 6px 0 14px; font-size: 15px; }
+/* um traço por artigo, como nos slides: acende o que já foi lido */
+.passos { display: flex; gap: 6px; margin-bottom: 22px; }
+.passos i { width: 32px; height: 4px; border-radius: 2px; background: rgba(150, 175, 220, .24); }
+.passos i.feito { background: linear-gradient(90deg, var(--blue), var(--violet)); }
+
+.content-page .cartoes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 34px 22px; margin: 0; padding: 0; list-style: none; }
+.content-page .cartoes li { max-width: none; }
+.content-page.artigo a.cartao { display: block; text-decoration: none; }
+.cartao img { display: block; width: 100%; height: auto; border: 1px solid rgba(150, 175, 220, .24); border-radius: 10px; transition: border-color .2s, opacity .2s; }
+.cartao:hover img { border-color: var(--blue); opacity: 1; }
+.content-page .cartao h3 { margin: 12px 0 6px; font-size: 15px; line-height: 1.4; color: var(--gray); }
+.cartao:hover h3 { text-decoration: underline; text-underline-offset: 3px; }
+.content-page .cartao p { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; margin: 0 0 6px; font-size: 13px; line-height: 1.6; }
+.cartao .tempo { font-size: 12px; color: #8d9bb0; }
+.cartao .lido { display: inline-block; margin-left: 10px; padding: 2px 10px; border-radius: 999px; background: var(--blue); color: #06101f; font-size: 12px; font-weight: 700; }
+.cartao.feito img { opacity: .55; }
+
+@media (max-width: 960px) {
+    .content-page .cartoes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 680px) {
+    .content-page .cartoes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 14px; }
+    .content-page .cartao p { display: none; }
+    /* sem a capa o botão cabe na primeira tela; as capas vêm logo abaixo, nos cartões */
+    .destaque { grid-template-columns: minmax(0, 1fr); }
+    .destaque img { display: none; }
+}
+
 /* Uma sequência na abertura: texto, slides e uma "espiada" que mostra que há mais para o lado */
 @media (prefers-reduced-motion: no-preference) {
     .trilho { scroll-behavior: smooth; }
@@ -104,6 +170,7 @@
    "image": "https://ortlif.com.br/artigos/o-que-e-erp/capa.png",
    "datePublished": "2026-12-06T19:00:00-03:00",
    "inLanguage": "pt-BR",
+   "articleSection": "Tecnologia sem mistério",
    "mainEntityOfPage": "https://ortlif.com.br/artigos/o-que-e-erp/",
    "author": {
     "@type": "Organization",
@@ -163,9 +230,10 @@
         <div class="container">
             <article class="artigo-grade">
             <div class="artigo-cab">
-            <p class="data">Publicado em 06/12/2026</p>
+            <p class="migalha"><a href="/artigos/">Artigos</a> / <a href="/artigos/#tecnologia-sem-misterio">Tecnologia sem mistério</a></p>
             <h1>O que é ERP</h1>
             <p class="page-lead">ERP reúne vendas, compras, estoque, financeiro e fiscal na mesma base de dados. Veja o que ele faz e o que avaliar antes de adotar.</p>
+            <p class="meta"><span>Publicado em 06/12/2026</span><span>2 min de leitura</span><span>3 de 6 na trilha</span></p>
             </div>
             <figure class="slides"><img src="capa.png" alt="ERP: o sistema que junta a gestão da empresa num lugar só" width="1080" height="1350"></figure>
             <div class="artigo-corpo">
@@ -179,9 +247,111 @@
             <ul><li>Quais processos precisam estar no sistema desde o primeiro dia?</li><li>Quais programas atuais continuam e precisam trocar dados com o ERP?</li><li>Como os cadastros antigos serão revisados e transferidos?</li><li>Quem será treinado e quem responde pelo sistema dentro da empresa?</li><li>Dá para exportar os seus dados se um dia trocar de fornecedor?</li></ul>
             <p>Há ERPs prontos, contratados por assinatura ou licença, e há casos em que partes do processo pedem desenvolvimento sob medida. A escolha depende de quanto a rotina da empresa se parece com o que o produto pronto já oferece.</p>
             <p>Quantos programas a sua empresa usa hoje para vender, controlar estoque e cobrar?</p>
+            <div class="leitura" hidden><button type="button" class="marcar" data-slug="o-que-e-erp">Marcar como lido</button><span role="status">Fica salvo só neste navegador.</span></div>
+            <nav class="seguir" aria-label="Continue lendo">
+            <a class="proximo" href="/artigos/o-que-e-nuvem/"><img src="../o-que-e-nuvem/capa.png" alt="" width="1080" height="1350" loading="lazy"><span><small>Próximo nesta trilha</small> <strong>O que é nuvem</strong></span></a>
+            <p><a href="/artigos/o-que-e-webhook/">Anterior: Webhook: o aviso automático entre sistemas</a></p>
             <p><a href="/artigos/">Ver todos os artigos</a></p>
+            </nav>
             </div>
             </article>
+            <script>
+(() => {
+  const CHAVE = "ortlif_lidos";
+  const ler = () => {
+    try {
+      const lista = JSON.parse(localStorage.getItem(CHAVE) || "[]");
+      return Array.isArray(lista) ? lista : [];
+    } catch (erro) {
+      return [];
+    }
+  };
+  // só é chamada em um clique: visitar uma página não guarda nada no aparelho
+  const gravar = (lista) => {
+    try {
+      if (lista.length) localStorage.setItem(CHAVE, JSON.stringify(lista));
+      else localStorage.removeItem(CHAVE);
+      return true;
+    } catch (erro) {
+      return false;
+    }
+  };
+
+  const botao = document.querySelector(".marcar");
+  if (botao) {
+    const slug = botao.dataset.slug;
+    const aviso = botao.nextElementSibling;
+    const pintar = () => {
+      const lido = ler().includes(slug);
+      botao.textContent = lido ? "Desmarcar como lido" : "Marcar como lido";
+      aviso.textContent = lido ? "Marcado. Fica salvo só neste navegador." : "Fica salvo só neste navegador.";
+    };
+    botao.addEventListener("click", () => {
+      const lista = ler();
+      const nova = lista.includes(slug) ? lista.filter((s) => s !== slug) : [...lista, slug];
+      if (gravar(nova)) pintar();
+      else aviso.textContent = "O navegador não deixou salvar. Veja se o armazenamento deste site está bloqueado.";
+    });
+    botao.parentElement.hidden = false;
+    addEventListener("pageshow", pintar);
+    pintar();
+  }
+
+  const destaque = document.querySelector(".destaque");
+  if (!destaque) return;
+  const cartoes = [...document.querySelectorAll(".trilha .cartao")];
+  const resumo = document.querySelector(".resumo");
+  const link = destaque.querySelector("a");
+
+  const mostrar = (cartao, titulo, acao) => {
+    destaque.querySelector("h2").textContent = titulo;
+    destaque.querySelector("img").setAttribute("src", cartao.querySelector("img").getAttribute("src"));
+    destaque.querySelector(".nome").textContent = cartao.querySelector("h3").textContent;
+    destaque.querySelector(".linha").textContent = cartao.querySelector("p").textContent;
+    destaque.querySelector(".tempo").textContent = cartao.querySelector(".tempo").textContent;
+    link.setAttribute("href", cartao.getAttribute("href"));
+    link.textContent = acao;
+  };
+
+  const pintar = () => {
+    const lista = ler();
+    const lidos = new Set(lista);
+    const feito = (el) => lidos.has(el.dataset.slug);
+    cartoes.forEach((c) => {
+      c.classList.toggle("feito", feito(c));
+      c.querySelector(".lido").hidden = !feito(c);
+    });
+    document.querySelectorAll(".passos i").forEach((i) => i.classList.toggle("feito", feito(i)));
+    document.querySelectorAll(".trilha").forEach((trilha) => {
+      const itens = [...trilha.querySelectorAll(".cartao")];
+      const n = itens.filter(feito).length;
+      trilha.querySelector(".contagem").textContent = n
+        ? `${n} de ${itens.length} ${itens.length === 1 ? "lido" : "lidos"}`
+        : `${itens.length} ${itens.length === 1 ? "artigo" : "artigos"}`;
+    });
+
+    const total = cartoes.filter(feito).length;
+    resumo.hidden = !total;
+    resumo.querySelector("span").textContent = `Marcados como lidos: ${total} de ${cartoes.length}.`;
+    // retoma a trilha do último marcado; se ela acabou, vai para o primeiro que falta
+    const ultimo = [...lista].reverse().map((s) => cartoes.find((c) => c.dataset.slug === s)).find(Boolean);
+    const falta = (itens) => itens.find((c) => !feito(c));
+    const proximo = (ultimo && falta([...ultimo.closest(".trilha").querySelectorAll(".cartao")])) || falta(cartoes);
+    if (!total) mostrar(cartoes[0], "Comece por aqui", "Ler agora");
+    else if (proximo) mostrar(proximo, "Continue de onde parou", "Ler agora");
+    else mostrar(cartoes[0], "Você leu tudo o que está no ar", "Ler de novo");
+  };
+
+  document.querySelector(".limpar").addEventListener("click", () => {
+    gravar([]);
+    pintar();
+    link.focus(); // o botão clicado some junto com o progresso
+  });
+  // pageshow cobre o botão "voltar", que restaura a página sem rodar o script outra vez
+  addEventListener("pageshow", pintar);
+  pintar();
+})();
+</script>
         </div>
     </main>
     <footer class="footer">

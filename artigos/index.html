@@ -35,6 +35,8 @@
 
 /* a entrada dos slides vem de fora da coluna: sem isto a página balança para o lado */
 .content-page.artigo { overflow-x: clip; }
+/* o cinza padrão do site fica fraco no fundo escuro */
+.content-page.artigo .page-lead { color: #b6c0d0; }
 
 /* Artigo: texto à esquerda, slides do post à direita */
 .artigo-grade {
@@ -48,7 +50,8 @@
 .artigo-cab { grid-area: cab; }
 .artigo-corpo { grid-area: corpo; }
 .content-page .artigo-cab > *, .content-page .artigo-corpo > * { max-width: 66ch; }
-.content-page .artigo-cab .data { margin: 0; font-size: 13px; color: #8d9bb0; }
+.content-page .artigo-cab .migalha { margin: 0; font-size: 13px; color: #8d9bb0; }
+.content-page .artigo-cab .meta { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 14px 0 0; font-size: 13px; color: #8d9bb0; }
 .content-page .artigo-cab h1 { max-width: 22ch; margin: 10px 0 18px; font-size: clamp(32px, 3.6vw, 48px); line-height: 1.12; letter-spacing: -1.5px; text-wrap: balance; }
 .content-page .artigo-cab .page-lead { margin: 0 0 8px; font-size: 18px; line-height: 1.7; color: #dbe2ee; }
 .content-page .artigo-corpo h2 { font-size: 22px; line-height: 1.35; text-wrap: balance; }
@@ -78,6 +81,69 @@
 @media (max-width: 960px) {
     .artigo-grade { grid-template-columns: minmax(0, 1fr); grid-template-areas: "cab" "slides" "corpo"; margin-top: 0; }
     .slides { position: static; width: min(100%, 420px); margin: 16px 0 8px; }
+}
+
+/* Botões e foco, na lista, no artigo e no 404 */
+.artigo [hidden] { display: none !important; }
+.content-page.artigo a.button { color: #fff; text-decoration: none; }
+.content-page.artigo a.secundario { border: 1px solid rgba(150, 175, 220, .35); }
+.content-page.artigo a.secundario:hover { border-color: var(--blue); }
+.artigo a:focus-visible, .artigo button:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+.leitura button, .resumo button { min-height: 44px; padding: 0 18px; border: 1px solid rgba(150, 175, 220, .35); border-radius: 4px; background: transparent; color: #fff; font: 600 13px var(--font); cursor: pointer; }
+.leitura button:hover, .resumo button:hover { border-color: var(--blue); background: rgba(45, 140, 255, .18); }
+
+/* Fim do artigo: marcar como lido e o que ler em seguida */
+.leitura { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: 40px 0 20px; font-size: 13px; color: #8d9bb0; }
+.seguir { margin-top: 24px; }
+.artigo a.proximo { display: flex; align-items: center; gap: 18px; padding: 14px; border: 1px solid rgba(150, 175, 220, .24); border-radius: 12px; text-decoration: none; transition: border-color .2s, background-color .2s; }
+.artigo a.proximo:hover { border-color: var(--blue); background: rgba(45, 140, 255, .08); }
+.proximo img { width: 76px; height: auto; border-radius: 6px; }
+.proximo small { display: block; font-size: 12px; color: #8d9bb0; }
+.proximo strong { display: block; margin-top: 4px; font-size: 17px; line-height: 1.4; color: var(--gray); }
+
+/* Lista: destaque, trilhas e cartões */
+.destaque { display: grid; grid-template-columns: minmax(0, 250px) minmax(0, 1fr); gap: clamp(20px, 4vw, 48px); align-items: center; margin: 34px 0 26px; padding: clamp(16px, 3vw, 30px); border: 1px solid rgba(150, 175, 220, .24); border-radius: 14px; background: rgba(45, 140, 255, .06); }
+.destaque img { display: block; width: 100%; height: auto; border-radius: 10px; }
+.content-page .destaque h2 { margin: 0 0 10px; font-size: 14px; color: #7db8ff; }
+.content-page .destaque .nome { margin: 0 0 12px; font-size: clamp(22px, 2.8vw, 34px); line-height: 1.25; font-weight: 600; color: var(--gray); text-wrap: balance; }
+.content-page .destaque .linha { max-width: 62ch; margin: 0 0 8px; }
+.content-page .destaque .tempo { margin: 0 0 20px; font-size: 13px; color: #8d9bb0; }
+.temas { display: flex; flex-wrap: wrap; gap: 10px; }
+.content-page.artigo .temas a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid rgba(150, 175, 220, .3); border-radius: 999px; font-size: 14px; color: var(--gray); text-decoration: none; }
+.content-page.artigo .temas a:hover { border-color: var(--blue); }
+.content-page .resumo { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: 22px 0 0; font-size: 14px; }
+
+.trilha { margin-top: 58px; }
+.trilha-cab { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 20px; }
+.content-page .trilha h2 { margin: 0; font-size: 24px; }
+.trilha .contagem { font-size: 13px; color: #8d9bb0; font-variant-numeric: tabular-nums; }
+.content-page .trilha > p { margin: 6px 0 14px; font-size: 15px; }
+/* um traço por artigo, como nos slides: acende o que já foi lido */
+.passos { display: flex; gap: 6px; margin-bottom: 22px; }
+.passos i { width: 32px; height: 4px; border-radius: 2px; background: rgba(150, 175, 220, .24); }
+.passos i.feito { background: linear-gradient(90deg, var(--blue), var(--violet)); }
+
+.content-page .cartoes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 34px 22px; margin: 0; padding: 0; list-style: none; }
+.content-page .cartoes li { max-width: none; }
+.content-page.artigo a.cartao { display: block; text-decoration: none; }
+.cartao img { display: block; width: 100%; height: auto; border: 1px solid rgba(150, 175, 220, .24); border-radius: 10px; transition: border-color .2s, opacity .2s; }
+.cartao:hover img { border-color: var(--blue); opacity: 1; }
+.content-page .cartao h3 { margin: 12px 0 6px; font-size: 15px; line-height: 1.4; color: var(--gray); }
+.cartao:hover h3 { text-decoration: underline; text-underline-offset: 3px; }
+.content-page .cartao p { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; margin: 0 0 6px; font-size: 13px; line-height: 1.6; }
+.cartao .tempo { font-size: 12px; color: #8d9bb0; }
+.cartao .lido { display: inline-block; margin-left: 10px; padding: 2px 10px; border-radius: 999px; background: var(--blue); color: #06101f; font-size: 12px; font-weight: 700; }
+.cartao.feito img { opacity: .55; }
+
+@media (max-width: 960px) {
+    .content-page .cartoes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 680px) {
+    .content-page .cartoes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 14px; }
+    .content-page .cartao p { display: none; }
+    /* sem a capa o botão cabe na primeira tela; as capas vêm logo abaixo, nos cartões */
+    .destaque { grid-template-columns: minmax(0, 1fr); }
+    .destaque img { display: none; }
 }
 
 /* Uma sequência na abertura: texto, slides e uma "espiada" que mostra que há mais para o lado */
@@ -111,98 +177,98 @@
      {
       "@type": "ListItem",
       "position": 1,
-      "url": "https://ortlif.com.br/artigos/prioridades-de-tecnologia-2027/",
-      "name": "3 prioridades de tecnologia para planejar 2027"
+      "url": "https://ortlif.com.br/artigos/o-que-e-api/",
+      "name": "O que é API, explicado como um garçom"
      },
      {
       "@type": "ListItem",
       "position": 2,
-      "url": "https://ortlif.com.br/artigos/o-que-e-mvp/",
-      "name": "O que é MVP"
-     },
-     {
-      "@type": "ListItem",
-      "position": 3,
-      "url": "https://ortlif.com.br/artigos/perguntas-antes-de-contratar-software/",
-      "name": "7 perguntas antes de contratar desenvolvimento de software"
-     },
-     {
-      "@type": "ListItem",
-      "position": 4,
-      "url": "https://ortlif.com.br/artigos/habitos-de-seguranca/",
-      "name": "5 hábitos de segurança antes das festas"
-     },
-     {
-      "@type": "ListItem",
-      "position": 5,
-      "url": "https://ortlif.com.br/artigos/backup-3-2-1/",
-      "name": "Backup 3-2-1: uma regra simples para não perder dados"
-     },
-     {
-      "@type": "ListItem",
-      "position": 6,
-      "url": "https://ortlif.com.br/artigos/nuvem-ou-servidor-proprio/",
-      "name": "Nuvem ou servidor próprio, em linguagem simples"
-     },
-     {
-      "@type": "ListItem",
-      "position": 7,
-      "url": "https://ortlif.com.br/artigos/automacao-e-emprego/",
-      "name": "Automação tira o emprego de alguém? O que muda na rotina"
-     },
-     {
-      "@type": "ListItem",
-      "position": 8,
-      "url": "https://ortlif.com.br/artigos/lgpd-o-basico/",
-      "name": "LGPD, o básico"
-     },
-     {
-      "@type": "ListItem",
-      "position": 9,
-      "url": "https://ortlif.com.br/artigos/o-que-automatizar-primeiro/",
-      "name": "Como escolher o que automatizar primeiro"
-     },
-     {
-      "@type": "ListItem",
-      "position": 10,
-      "url": "https://ortlif.com.br/artigos/o-que-e-nuvem/",
-      "name": "O que é nuvem"
-     },
-     {
-      "@type": "ListItem",
-      "position": 11,
-      "url": "https://ortlif.com.br/artigos/5-tarefas-para-automatizar/",
-      "name": "5 tarefas manuais que dá para automatizar hoje"
-     },
-     {
-      "@type": "ListItem",
-      "position": 12,
-      "url": "https://ortlif.com.br/artigos/sistemas-que-nao-conversam/",
-      "name": "Por que os sistemas da empresa não se conversam e o que isso custa"
-     },
-     {
-      "@type": "ListItem",
-      "position": 13,
-      "url": "https://ortlif.com.br/artigos/o-que-e-erp/",
-      "name": "O que é ERP"
-     },
-     {
-      "@type": "ListItem",
-      "position": 14,
-      "url": "https://ortlif.com.br/artigos/planilha-ou-sistema/",
-      "name": "5 sinais de que a empresa precisa de um sistema, não de mais uma planilha"
-     },
-     {
-      "@type": "ListItem",
-      "position": 15,
       "url": "https://ortlif.com.br/artigos/o-que-e-webhook/",
       "name": "Webhook: o aviso automático entre sistemas"
      },
      {
       "@type": "ListItem",
+      "position": 3,
+      "url": "https://ortlif.com.br/artigos/o-que-e-erp/",
+      "name": "O que é ERP"
+     },
+     {
+      "@type": "ListItem",
+      "position": 4,
+      "url": "https://ortlif.com.br/artigos/o-que-e-nuvem/",
+      "name": "O que é nuvem"
+     },
+     {
+      "@type": "ListItem",
+      "position": 5,
+      "url": "https://ortlif.com.br/artigos/nuvem-ou-servidor-proprio/",
+      "name": "Nuvem ou servidor próprio, em linguagem simples"
+     },
+     {
+      "@type": "ListItem",
+      "position": 6,
+      "url": "https://ortlif.com.br/artigos/o-que-e-mvp/",
+      "name": "O que é MVP"
+     },
+     {
+      "@type": "ListItem",
+      "position": 7,
+      "url": "https://ortlif.com.br/artigos/planilha-ou-sistema/",
+      "name": "5 sinais de que a empresa precisa de um sistema, não de mais uma planilha"
+     },
+     {
+      "@type": "ListItem",
+      "position": 8,
+      "url": "https://ortlif.com.br/artigos/sistemas-que-nao-conversam/",
+      "name": "Por que os sistemas da empresa não se conversam e o que isso custa"
+     },
+     {
+      "@type": "ListItem",
+      "position": 9,
+      "url": "https://ortlif.com.br/artigos/5-tarefas-para-automatizar/",
+      "name": "5 tarefas manuais que dá para automatizar hoje"
+     },
+     {
+      "@type": "ListItem",
+      "position": 10,
+      "url": "https://ortlif.com.br/artigos/o-que-automatizar-primeiro/",
+      "name": "Como escolher o que automatizar primeiro"
+     },
+     {
+      "@type": "ListItem",
+      "position": 11,
+      "url": "https://ortlif.com.br/artigos/automacao-e-emprego/",
+      "name": "Automação tira o emprego de alguém? O que muda na rotina"
+     },
+     {
+      "@type": "ListItem",
+      "position": 12,
+      "url": "https://ortlif.com.br/artigos/lgpd-o-basico/",
+      "name": "LGPD, o básico"
+     },
+     {
+      "@type": "ListItem",
+      "position": 13,
+      "url": "https://ortlif.com.br/artigos/backup-3-2-1/",
+      "name": "Backup 3-2-1: uma regra simples para não perder dados"
+     },
+     {
+      "@type": "ListItem",
+      "position": 14,
+      "url": "https://ortlif.com.br/artigos/habitos-de-seguranca/",
+      "name": "5 hábitos de segurança antes das festas"
+     },
+     {
+      "@type": "ListItem",
+      "position": 15,
+      "url": "https://ortlif.com.br/artigos/perguntas-antes-de-contratar-software/",
+      "name": "7 perguntas antes de contratar desenvolvimento de software"
+     },
+     {
+      "@type": "ListItem",
       "position": 16,
-      "url": "https://ortlif.com.br/artigos/o-que-e-api/",
-      "name": "O que é API, explicado como um garçom"
+      "url": "https://ortlif.com.br/artigos/prioridades-de-tecnologia-2027/",
+      "name": "3 prioridades de tecnologia para planejar 2027"
      }
     ]
    }
@@ -242,41 +308,141 @@
     </header>
     <main class="content-page artigo">
         <div class="container">
-            <p class="eyebrow">CONTEÚDO</p>
             <h1>Artigos <span>ORTLIF.</span></h1>
-            <p class="page-lead">Tecnologia explicada sem jargão.</p>
-            <h2><a href="/artigos/prioridades-de-tecnologia-2027/">3 prioridades de tecnologia para planejar 2027</a></h2>
-            <p>06/12/2026 · Três perguntas para definir prioridades sem um plano de 50 páginas: trabalho repetido, dados sem proteção e decisões sem número.</p>
-            <h2><a href="/artigos/o-que-e-mvp/">O que é MVP</a></h2>
-            <p>06/12/2026 · MVP é a versão mais simples que já resolve o problema principal e permite aprender com o uso real. Veja um exemplo e como definir o seu.</p>
-            <h2><a href="/artigos/perguntas-antes-de-contratar-software/">7 perguntas antes de contratar desenvolvimento de software</a></h2>
-            <p>06/12/2026 · Responsável técnico, primeira entrega, código, mudanças de escopo, manutenção, dados e demonstração: o que perguntar antes de fechar.</p>
-            <h2><a href="/artigos/habitos-de-seguranca/">5 hábitos de segurança antes das festas</a></h2>
-            <p>06/12/2026 · Backup testado, verificação em duas etapas, senhas únicas, acessos revisados e sistemas atualizados: um checklist para antes do recesso.</p>
-            <h2><a href="/artigos/backup-3-2-1/">Backup 3-2-1: uma regra simples para não perder dados</a></h2>
-            <p>06/12/2026 · Três cópias, dois tipos de armazenamento e uma cópia fora do local. Veja como aplicar e por que testar a restauração.</p>
-            <h2><a href="/artigos/nuvem-ou-servidor-proprio/">Nuvem ou servidor próprio, em linguagem simples</a></h2>
-            <p>06/12/2026 · Os dois guardam e executam os sistemas da empresa. Veja quem cuida do quê, quando cada um costuma fazer sentido e o que não muda.</p>
-            <h2><a href="/artigos/automacao-e-emprego/">Automação tira o emprego de alguém? O que muda na rotina</a></h2>
-            <p>06/12/2026 · A automação costuma assumir tarefas repetitivas. Veja o que muda na rotina da equipe e como conduzir o assunto sem gerar medo.</p>
-            <h2><a href="/artigos/lgpd-o-basico/">LGPD, o básico</a></h2>
-            <p>06/12/2026 · O que é a Lei Geral de Proteção de Dados, o que é dado pessoal e os cuidados de partida. Conteúdo informativo.</p>
-            <h2><a href="/artigos/o-que-automatizar-primeiro/">Como escolher o que automatizar primeiro</a></h2>
-            <p>06/12/2026 · Use um quadro de esforço e impacto para decidir por qual tarefa começar. Veja como avaliar cada eixo, com um exemplo.</p>
-            <h2><a href="/artigos/o-que-e-nuvem/">O que é nuvem</a></h2>
-            <p>06/12/2026 · Nuvem são computadores de outra empresa que você usa pela internet. Veja o que muda e o que continua sendo responsabilidade sua.</p>
-            <h2><a href="/artigos/5-tarefas-para-automatizar/">5 tarefas manuais que dá para automatizar hoje</a></h2>
-            <p>06/12/2026 · Lembrete de cobrança, cópia de pedidos, respostas frequentes, relatório semanal e aviso de status: cinco candidatas a automação simples.</p>
-            <h2><a href="/artigos/sistemas-que-nao-conversam/">Por que os sistemas da empresa não se conversam e o que isso custa</a></h2>
-            <p>06/12/2026 · Quando os sistemas não trocam dados, alguém copia e cola entre eles. Veja por que isso acontece, o que custa e por onde começar.</p>
-            <h2><a href="/artigos/o-que-e-erp/">O que é ERP</a></h2>
-            <p>06/12/2026 · ERP reúne vendas, compras, estoque, financeiro e fiscal na mesma base de dados. Veja o que ele faz e o que avaliar antes de adotar.</p>
-            <h2><a href="/artigos/planilha-ou-sistema/">5 sinais de que a empresa precisa de um sistema, não de mais uma planilha</a></h2>
-            <p>06/12/2026 · Planilha resolve bem no começo. Veja cinco sinais de que ela virou o sistema da empresa e o que fazer antes de escolher uma ferramenta.</p>
-            <h2><a href="/artigos/o-que-e-webhook/">Webhook: o aviso automático entre sistemas</a></h2>
-            <p>06/12/2026 · Webhook é a mensagem que um sistema envia a outro quando algo acontece. Veja a diferença para ficar consultando e os cuidados no uso.</p>
-            <h2><a href="/artigos/o-que-e-api/">O que é API, explicado como um garçom</a></h2>
-            <p>06/12/2026 · API é o jeito combinado de um sistema pedir algo a outro. Veja a comparação com o restaurante e onde isso aparece na empresa.</p>
+            <p class="page-lead">Tecnologia explicada sem jargão, em textos curtos separados por trilha. Comece pela que mais parece com o seu dia.</p>
+            <section class="destaque" aria-labelledby="destaque-titulo">
+            <img src="/artigos/o-que-e-api/capa.png" alt="" width="1080" height="1350">
+            <div>
+            <h2 id="destaque-titulo">Comece por aqui</h2>
+            <p class="nome">O que é API, explicado como um garçom</p>
+            <p class="linha">API é o jeito combinado de um sistema pedir algo a outro. Veja a comparação com o restaurante e onde isso aparece na empresa.</p>
+            <p class="tempo">2 min de leitura</p>
+            <a class="button primary" href="/artigos/o-que-e-api/">Ler agora</a>
+            </div>
+            </section>
+            <nav class="temas" aria-label="Trilhas de leitura"><a href="#tecnologia-sem-misterio">Tecnologia sem mistério</a><a href="#erros-comuns">Erros comuns</a><a href="#automacao-na-pratica">Automação na prática</a><a href="#decisao-e-seguranca">Decisão e segurança</a></nav>
+            <p class="resumo" hidden><span role="status"></span> <button type="button" class="limpar">Limpar progresso</button></p>
+            <section class="trilha" id="tecnologia-sem-misterio" aria-labelledby="tecnologia-sem-misterio-titulo">
+            <div class="trilha-cab"><h2 id="tecnologia-sem-misterio-titulo">Tecnologia sem mistério</h2><span class="contagem">6 artigos</span></div>
+            <p>Os termos que aparecem em reunião e em proposta: API, ERP, nuvem e outros.</p>
+            <div class="passos" aria-hidden="true"><i data-slug="o-que-e-api"></i><i data-slug="o-que-e-webhook"></i><i data-slug="o-que-e-erp"></i><i data-slug="o-que-e-nuvem"></i><i data-slug="nuvem-ou-servidor-proprio"></i><i data-slug="o-que-e-mvp"></i></div>
+            <ol class="cartoes"><li><a class="cartao" href="/artigos/o-que-e-api/" data-slug="o-que-e-api"><img src="/artigos/o-que-e-api/capa.png" alt="" width="1080" height="1350" loading="lazy"><h3>O que é API, explicado como um garçom</h3><p>API é o jeito combinado de um sistema pedir algo a outro. Veja a comparação com o restaurante e onde isso aparece na empresa.</p><span class="tempo">2 min de leitura</span><span class="lido" hidden>Lido</span></a></li><li><a class="cartao" href="/artigos/o-que-e-webhook/" data-slug="o-que-e-webhook"><img src="/artigos/o-que-e-webhook/capa.png" alt="" width="1080" height="1350" loading="lazy"><h3>Webhook: o aviso automático entre sistemas</h3><p>Webhook é a mensagem que um sistema envia a outro quando algo acontece. Veja a diferença para ficar consultando e os cuidados no uso.</p><span class="tempo">2 min de leitura</span><span class="lido" hidden>Lido</span></a></li><li><a class="cartao" href="/artigos/o-que-e-erp/" data-slug="o-que-e-erp"><img src="/artigos/o-que-e-erp/capa.png" alt="" width="1080" height="1350" loading="lazy"><h3>O que é ERP</h3><p>ERP reúne vendas, compras, estoque, financeiro e fiscal na mesma base de dados. Veja o que ele faz e o que avaliar antes de adotar.</p><span class="tempo">2 min de leitura</span><span class="lido" hidden>Lido</span></a></li><li><a class="cartao" href="/artigos/o-que-e-nuvem/" data-slug="o-que-e-nuvem"><img src="/artigos/o-que-e-nuvem/capa.png" alt="" width="1080" height="1350" loading="lazy"><h3>O que é nuvem</h3><p>Nuvem são computadores de outra empresa que você usa pela internet. Veja o que muda e o que continua sendo responsabilidade sua.</p><span class="tempo">2 min de leitura</span><span class="lido" hidden>Lido</span></a></li><li><a class="cartao" href="/artigos/nuvem-ou-servidor-proprio/" data-slug="nuvem-ou-servidor-proprio"><img src="/artigos/nuvem-ou-servidor-proprio/capa.png" alt="" width="1080" height="1350" loading="lazy"><h3>Nuvem ou servidor próprio, em linguagem simples</h3><p>Os dois guardam e executam os sistemas da empresa. Veja quem cuida do quê, quando cada um costuma fazer sentido e o que não muda.</p><span class="tempo">2 min de leitura</span><span class="lido" hidden>Lido</span></a></li><li><a class="cartao" href="/artigos/o-que-e-mvp/" data-slug="o-que-e-mvp"><img src="/artigos/o-que-e-mvp/capa.png" alt="" width="1080" height="1350" loading="lazy"><h3>O que é MVP</h3><p>MVP é a versão mais simples que já resolve o problema principal e permite aprender com o uso real. Veja um exemplo e como definir o seu.</p><span class="tempo">2 min de leitura</span><span class="lido" hidden>Lido</span></a></li></ol>
+            </section>
+            <section class="trilha" id="erros-comuns" aria-labelledby="erros-comuns-titulo">
+            <div class="trilha-cab"><h2 id="erros-comuns-titulo">Erros comuns</h2><span class="contagem">2 artigos</span></div>
+            <p>Sinais de que a planilha passou do limite e o que custa ter sistemas que não se falam.</p>
+            <div class="passos" aria-hidden="true"><i data-slug="planilha-ou-sistema"></i><i data-slug="sistemas-que-nao-conversam"></i></div>
+            <ol class="cartoes"><li><a class="cartao" href="/artigos/planilha-ou-sistema/" data-slug="planilha-ou-sistema"><img src="/artigos/planilha-ou-sistema/capa.png" alt="" width="1080" height="1350" loading="lazy"><h3>5 sinais de que a empresa precisa de um sistema, não de mais uma planilha</h3><p>Planilha resolve bem no começo. Veja cinco sinais de que ela virou o sistema da empresa e o que fazer antes de escolher uma ferramenta.</p><span class="tempo">2 min de leitura</span><span class="lido" hidden>Lido</span></a></li><li><a class="cartao" href="/artigos/sistemas-que-nao-conversam/" data-slug="sistemas-que-nao-conversam"><img src="/artigos/sistemas-que-nao-conversam/capa.png" alt="" width="1080" height="1350" loading="lazy"><h3>Por que os sistemas da empresa não se conversam e o que isso custa</h3><p>Quando os sistemas não trocam dados, alguém copia e cola entre eles. Veja por que isso acontece, o que custa e por onde começar.</p><span class="tempo">2 min de leitura</span><span class="lido" hidden>Lido</span></a></li></ol>
+            </section>
+            <section class="trilha" id="automacao-na-pratica" aria-labelledby="automacao-na-pratica-titulo">
+            <div class="trilha-cab"><h2 id="automacao-na-pratica-titulo">Automação na prática</h2><span class="contagem">3 artigos</span></div>
+            <p>Quais tarefas automatizar, por onde começar e o que muda para quem faz o trabalho hoje.</p>
+            <div class="passos" aria-hidden="true"><i data-slug="5-tarefas-para-automatizar"></i><i data-slug="o-que-automatizar-primeiro"></i><i data-slug="automacao-e-emprego"></i></div>
+            <ol class="cartoes"><li><a class="cartao" href="/artigos/5-tarefas-para-automatizar/" data-slug="5-tarefas-para-automatizar"><img src="/artigos/5-tarefas-para-automatizar/capa.png" alt="" width="1080" height="1350" loading="lazy"><h3>5 tarefas manuais que dá para automatizar hoje</h3><p>Lembrete de cobrança, cópia de pedidos, respostas frequentes, relatório semanal e aviso de status: cinco candidatas a automação simples.</p><span class="tempo">2 min de leitura</span><span class="lido" hidden>Lido</span></a></li><li><a class="cartao" href="/artigos/o-que-automatizar-primeiro/" data-slug="o-que-automatizar-primeiro"><img src="/artigos/o-que-automatizar-primeiro/capa.png" alt="" width="1080" height="1350" loading="lazy"><h3>Como escolher o que automatizar primeiro</h3><p>Use um quadro de esforço e impacto para decidir por qual tarefa começar. Veja como avaliar cada eixo, com um exemplo.</p><span class="tempo">2 min de leitura</span><span class="lido" hidden>Lido</span></a></li><li><a class="cartao" href="/artigos/automacao-e-emprego/" data-slug="automacao-e-emprego"><img src="/artigos/automacao-e-emprego/capa.png" alt="" width="1080" height="1350" loading="lazy"><h3>Automação tira o emprego de alguém? O que muda na rotina</h3><p>A automação costuma assumir tarefas repetitivas. Veja o que muda na rotina da equipe e como conduzir o assunto sem gerar medo.</p><span class="tempo">2 min de leitura</span><span class="lido" hidden>Lido</span></a></li></ol>
+            </section>
+            <section class="trilha" id="decisao-e-seguranca" aria-labelledby="decisao-e-seguranca-titulo">
+            <div class="trilha-cab"><h2 id="decisao-e-seguranca-titulo">Decisão e segurança</h2><span class="contagem">5 artigos</span></div>
+            <p>LGPD, backup, hábitos de segurança e o que perguntar antes de contratar software.</p>
+            <div class="passos" aria-hidden="true"><i data-slug="lgpd-o-basico"></i><i data-slug="backup-3-2-1"></i><i data-slug="habitos-de-seguranca"></i><i data-slug="perguntas-antes-de-contratar-software"></i><i data-slug="prioridades-de-tecnologia-2027"></i></div>
+            <ol class="cartoes"><li><a class="cartao" href="/artigos/lgpd-o-basico/" data-slug="lgpd-o-basico"><img src="/artigos/lgpd-o-basico/capa.png" alt="" width="1080" height="1350" loading="lazy"><h3>LGPD, o básico</h3><p>O que é a Lei Geral de Proteção de Dados, o que é dado pessoal e os cuidados de partida. Conteúdo informativo.</p><span class="tempo">2 min de leitura</span><span class="lido" hidden>Lido</span></a></li><li><a class="cartao" href="/artigos/backup-3-2-1/" data-slug="backup-3-2-1"><img src="/artigos/backup-3-2-1/capa.png" alt="" width="1080" height="1350" loading="lazy"><h3>Backup 3-2-1: uma regra simples para não perder dados</h3><p>Três cópias, dois tipos de armazenamento e uma cópia fora do local. Veja como aplicar e por que testar a restauração.</p><span class="tempo">2 min de leitura</span><span class="lido" hidden>Lido</span></a></li><li><a class="cartao" href="/artigos/habitos-de-seguranca/" data-slug="habitos-de-seguranca"><img src="/artigos/habitos-de-seguranca/capa.png" alt="" width="1080" height="1350" loading="lazy"><h3>5 hábitos de segurança antes das festas</h3><p>Backup testado, verificação em duas etapas, senhas únicas, acessos revisados e sistemas atualizados: um checklist para antes do recesso.</p><span class="tempo">2 min de leitura</span><span class="lido" hidden>Lido</span></a></li><li><a class="cartao" href="/artigos/perguntas-antes-de-contratar-software/" data-slug="perguntas-antes-de-contratar-software"><img src="/artigos/perguntas-antes-de-contratar-software/capa.png" alt="" width="1080" height="1350" loading="lazy"><h3>7 perguntas antes de contratar desenvolvimento de software</h3><p>Responsável técnico, primeira entrega, código, mudanças de escopo, manutenção, dados e demonstração: o que perguntar antes de fechar.</p><span class="tempo">2 min de leitura</span><span class="lido" hidden>Lido</span></a></li><li><a class="cartao" href="/artigos/prioridades-de-tecnologia-2027/" data-slug="prioridades-de-tecnologia-2027"><img src="/artigos/prioridades-de-tecnologia-2027/capa.png" alt="" width="1080" height="1350" loading="lazy"><h3>3 prioridades de tecnologia para planejar 2027</h3><p>Três perguntas para definir prioridades sem um plano de 50 páginas: trabalho repetido, dados sem proteção e decisões sem número.</p><span class="tempo">2 min de leitura</span><span class="lido" hidden>Lido</span></a></li></ol>
+            </section>
+            <script>
+(() => {
+  const CHAVE = "ortlif_lidos";
+  const ler = () => {
+    try {
+      const lista = JSON.parse(localStorage.getItem(CHAVE) || "[]");
+      return Array.isArray(lista) ? lista : [];
+    } catch (erro) {
+      return [];
+    }
+  };
+  // só é chamada em um clique: visitar uma página não guarda nada no aparelho
+  const gravar = (lista) => {
+    try {
+      if (lista.length) localStorage.setItem(CHAVE, JSON.stringify(lista));
+      else localStorage.removeItem(CHAVE);
+      return true;
+    } catch (erro) {
+      return false;
+    }
+  };
+
+  const botao = document.querySelector(".marcar");
+  if (botao) {
+    const slug = botao.dataset.slug;
+    const aviso = botao.nextElementSibling;
+    const pintar = () => {
+      const lido = ler().includes(slug);
+      botao.textContent = lido ? "Desmarcar como lido" : "Marcar como lido";
+      aviso.textContent = lido ? "Marcado. Fica salvo só neste navegador." : "Fica salvo só neste navegador.";
+    };
+    botao.addEventListener("click", () => {
+      const lista = ler();
+      const nova = lista.includes(slug) ? lista.filter((s) => s !== slug) : [...lista, slug];
+      if (gravar(nova)) pintar();
+      else aviso.textContent = "O navegador não deixou salvar. Veja se o armazenamento deste site está bloqueado.";
+    });
+    botao.parentElement.hidden = false;
+    addEventListener("pageshow", pintar);
+    pintar();
+  }
+
+  const destaque = document.querySelector(".destaque");
+  if (!destaque) return;
+  const cartoes = [...document.querySelectorAll(".trilha .cartao")];
+  const resumo = document.querySelector(".resumo");
+  const link = destaque.querySelector("a");
+
+  const mostrar = (cartao, titulo, acao) => {
+    destaque.querySelector("h2").textContent = titulo;
+    destaque.querySelector("img").setAttribute("src", cartao.querySelector("img").getAttribute("src"));
+    destaque.querySelector(".nome").textContent = cartao.querySelector("h3").textContent;
+    destaque.querySelector(".linha").textContent = cartao.querySelector("p").textContent;
+    destaque.querySelector(".tempo").textContent = cartao.querySelector(".tempo").textContent;
+    link.setAttribute("href", cartao.getAttribute("href"));
+    link.textContent = acao;
+  };
+
+  const pintar = () => {
+    const lista = ler();
+    const lidos = new Set(lista);
+    const feito = (el) => lidos.has(el.dataset.slug);
+    cartoes.forEach((c) => {
+      c.classList.toggle("feito", feito(c));
+      c.querySelector(".lido").hidden = !feito(c);
+    });
+    document.querySelectorAll(".passos i").forEach((i) => i.classList.toggle("feito", feito(i)));
+    document.querySelectorAll(".trilha").forEach((trilha) => {
+      const itens = [...trilha.querySelectorAll(".cartao")];
+      const n = itens.filter(feito).length;
+      trilha.querySelector(".contagem").textContent = n
+        ? `${n} de ${itens.length} ${itens.length === 1 ? "lido" : "lidos"}`
+        : `${itens.length} ${itens.length === 1 ? "artigo" : "artigos"}`;
+    });
+
+    const total = cartoes.filter(feito).length;
+    resumo.hidden = !total;
+    resumo.querySelector("span").textContent = `Marcados como lidos: ${total} de ${cartoes.length}.`;
+    // retoma a trilha do último marcado; se ela acabou, vai para o primeiro que falta
+    const ultimo = [...lista].reverse().map((s) => cartoes.find((c) => c.dataset.slug === s)).find(Boolean);
+    const falta = (itens) => itens.find((c) => !feito(c));
+    const proximo = (ultimo && falta([...ultimo.closest(".trilha").querySelectorAll(".cartao")])) || falta(cartoes);
+    if (!total) mostrar(cartoes[0], "Comece por aqui", "Ler agora");
+    else if (proximo) mostrar(proximo, "Continue de onde parou", "Ler agora");
+    else mostrar(cartoes[0], "Você leu tudo o que está no ar", "Ler de novo");
+  };
+
+  document.querySelector(".limpar").addEventListener("click", () => {
+    gravar([]);
+    pintar();
+    link.focus(); // o botão clicado some junto com o progresso
+  });
+  // pageshow cobre o botão "voltar", que restaura a página sem rodar o script outra vez
+  addEventListener("pageshow", pintar);
+  pintar();
+})();
+</script>
         </div>
     </main>
     <footer class="footer">
