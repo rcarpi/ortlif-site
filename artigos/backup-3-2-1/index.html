@@ -33,6 +33,12 @@
 .artigo p, .artigo li { color: #b6c0d0; font-size: 16px; }
 .artigo a { color: var(--blue); text-decoration: underline; }
 
+/* Código: trecho no meio do texto e bloco que rola para o lado em tela estreita */
+.artigo code { padding: 1px 6px; border-radius: 4px; background: rgba(45, 140, 255, .14); color: #dbe2ee; font: .92em/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, "DejaVu Sans Mono", monospace; overflow-wrap: anywhere; }
+.artigo pre { margin: 18px 0; padding: 16px 18px; border: 1px solid rgba(150, 175, 220, .24); border-radius: 10px; background: rgba(6, 12, 24, .7); overflow-x: auto; }
+.artigo pre code { padding: 0; background: none; font-size: 14px; line-height: 1.6; white-space: pre; overflow-wrap: normal; }
+.artigo pre:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+
 /* a entrada dos slides vem de fora da coluna: sem isto a página balança para o lado */
 .content-page.artigo { overflow-x: clip; }
 /* o cinza padrão do site fica fraco no fundo escuro */
@@ -222,7 +228,7 @@
                         class="dot">.</span></span></a><button class="menu-toggle" type="button" aria-label="Abrir menu"
                 aria-expanded="false" aria-controls="main-nav"><span></span><span></span><span></span></button>
             <nav class="nav" id="main-nav" aria-label="Navegação principal"><a href="https://ortlif.com.br/#solucoes">Soluções</a><a
-                    href="https://ortlif.com.br/#metodo">Como trabalhamos</a><a href="https://ortlif.com.br/sobre/">Sobre</a><a class="nav-cta"
+                    href="https://ortlif.com.br/#metodo">Como trabalhamos</a><a href="https://ortlif.com.br/sobre/">Sobre</a><a href="/artigos/">Artigos</a><a class="nav-cta"
                     href="https://ortlif.com.br/contato/">Fale com a ORTLIF <span>↗</span></a></nav>
         </div>
     </header>
