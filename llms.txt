@@ -33,6 +33,10 @@ A ORTLIF atua em engenharia de software, integração de sistemas, automação i
 - https://ortlif.com.br/artigos/o-que-e-webhook/ — Webhook: o aviso automático entre sistemas. Webhook é a mensagem que um sistema envia a outro quando algo acontece. Veja a diferença para ficar consultando e os cuidados no uso.
 - https://ortlif.com.br/artigos/o-que-e-api/ — O que é API, explicado como um garçom. API é o jeito combinado de um sistema pedir algo a outro. Veja a comparação com o restaurante e onde isso aparece na empresa.
 
+## Técnico
+- https://ortlif.com.br/tecnico/regex-backtracking-redos/ — Quando uma regex derruba o serviço: backtracking catastrófico. Como um padrão aparentemente inocente faz o tempo de execução crescer de forma exponencial, o que muda por linguagem e como reduzir o risco.
+- https://ortlif.com.br/tecnico/regex-o-essencial/ — Regex: as cinco peças que aparecem em quase toda expressão. Âncoras, classes, quantificadores, grupos e alternância, com um exemplo testado em log e as diferenças entre motores de regex.
+
 ## Contato
 - E-mail: contato@ortlif.com.br
 - WhatsApp: https://wa.me/5511974890296
