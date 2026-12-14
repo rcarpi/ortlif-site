@@ -8,6 +8,7 @@ A ORTLIF tira uma tarefa manual por vez de pequenas e médias empresas de todo o
 - https://ortlif.com.br/ — Tiramos uma tarefa manual por vez da sua empresa: software, automação e integração.
 - https://ortlif.com.br/sobre/ — Público: pequenas e médias empresas de todo o Brasil, com atendimento 100% remoto. Método em 4 etapas.
 - https://ortlif.com.br/contato/ — WhatsApp e e-mail. Conte qual tarefa você faz um por um.
+- https://ortlif.com.br/checklist/ — 10 tarefas manuais que dá para tirar da mão esta semana. Some as horas por semana de cada uma e escolha a primeira candidata.
 
 ## Serviços
 - https://ortlif.com.br/servicos/engenharia-de-software/ — Software sob medida para uma tarefa concreta da operação.
