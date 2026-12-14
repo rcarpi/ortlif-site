@@ -398,6 +398,32 @@ a {
     max-width: 670px
 }
 
+/* Dor nomeada: as frases que o dono da PME reconhece na própria rotina */
+.dores {
+    list-style: none;
+    margin: 28px 0 0;
+    padding: 0;
+    display: grid;
+    gap: 12px
+}
+
+.dores li {
+    padding: 15px 18px;
+    border: 1px solid #e7ebf2;
+    border-left: 3px solid var(--blue);
+    border-radius: 6px;
+    background: #f7f9fc;
+    font-size: 14px;
+    line-height: 1.7;
+    color: #687386
+}
+
+.dores li strong {
+    display: block;
+    color: #0B1220;
+    font-weight: 600
+}
+
 .section-dark {
     background: #0f1929;
     color: #fff;

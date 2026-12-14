@@ -2,18 +2,18 @@
 
 > ORTLIF — Simplificando o complexo.
 
-A ORTLIF atua em engenharia de software, integração de sistemas, automação inteligente e cloud & evolução. Sua proposta é transformar desafios complexos em soluções digitais úteis, integradas e confiáveis.
+A ORTLIF tira uma tarefa manual por vez de pequenas e médias empresas de São Paulo e região — cobrança, status, agenda, relatório — com software sob medida, automação e integração em linguagem simples, sem trocar tudo de uma vez. Simplificando o complexo.
 
 ## Site institucional
-- https://ortlif.com.br/ — Apresentação institucional e áreas de atuação.
-- https://ortlif.com.br/sobre/ — Essência e princípios da ORTLIF.
-- https://ortlif.com.br/contato/ — Canais de contato.
+- https://ortlif.com.br/ — Tiramos uma tarefa manual por vez da sua empresa: software, automação e integração.
+- https://ortlif.com.br/sobre/ — Público: pequenas e médias empresas de São Paulo e região. Método em 4 etapas.
+- https://ortlif.com.br/contato/ — WhatsApp e e-mail. Conte qual tarefa você faz um por um.
 
 ## Serviços
-- https://ortlif.com.br/servicos/engenharia-de-software/ — Sistemas web, plataformas corporativas e aplicações sob medida.
-- https://ortlif.com.br/servicos/integracao-de-sistemas/ — APIs, integração entre plataformas e sincronização de dados.
-- https://ortlif.com.br/servicos/automacao-inteligente/ — Automação de rotinas e fluxos de trabalho.
-- https://ortlif.com.br/servicos/cloud-e-evolucao/ — Arquitetura, modernização e sustentação de ambientes digitais.
+- https://ortlif.com.br/servicos/engenharia-de-software/ — Software sob medida para uma tarefa concreta da operação.
+- https://ortlif.com.br/servicos/integracao-de-sistemas/ — Integração entre sistemas que não se conversam.
+- https://ortlif.com.br/servicos/automacao-inteligente/ — Automação de tarefas manuais feitas um por um.
+- https://ortlif.com.br/servicos/cloud-e-evolucao/ — Arquitetura, modernização e sustentação do que já está no ar.
 
 ## Artigos
 - https://ortlif.com.br/artigos/prioridades-de-tecnologia-2027/ — 3 prioridades de tecnologia para planejar 2027. Três perguntas para definir prioridades sem um plano de 50 páginas: trabalho repetido, dados sem proteção e decisões sem número.
@@ -43,7 +43,7 @@ A ORTLIF atua em engenharia de software, integração de sistemas, automação i
 
 ## Identidade
 - Slogan: Simplificando o complexo.
-- Território: engenharia de software, sistemas, integração, automação e produtos digitais.
+- Território: software sob medida, automação e integração para pequenas e médias empresas de São Paulo e região.
 
 ## Observação
 As descrições representam o posicionamento institucional divulgado no site. Não inferir clientes, cases, certificações, localizações ou resultados que não estejam publicados.
