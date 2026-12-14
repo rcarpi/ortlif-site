@@ -1213,12 +1213,13 @@ a {
     max-width: 850px
 }
 
-.checklist li h3 {
+.checklist li h2 {
     margin: 0 0 6px;
+    font-size: 17px;
     color: var(--gray)
 }
 
-.checklist li h3 small {
+.checklist li h2 small {
     color: var(--blue);
     margin-right: 10px;
     font-weight: 700;
@@ -1241,4 +1242,10 @@ a {
 /* Link de página interna dentro de seção clara (home) */
 .section-light .inline-link {
     color: #0B1220
+}
+
+/* Perguntas frequentes do checklist: o h3 padrão herda a cor escura do body */
+.faq h3 {
+    margin: 26px 0 8px;
+    color: var(--gray)
 }
