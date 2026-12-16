@@ -1162,8 +1162,8 @@ a {
 }
 
 .consent-form .cookie-actions .accept {
-    background: var(--blue);
-    border-color: var(--blue)
+    background: #1f6fd0;
+    border-color: #1f6fd0
 }
 
 .content-page #consent-status {
