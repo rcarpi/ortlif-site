@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
-
 :root {
     --navy: #0B1220;
     --blue: #2D8CFF;
@@ -378,7 +376,7 @@ a {
 }
 
 .dark {
-    color: #7c8798
+    color: #5f6b7c
 }
 
 .intro h2,
@@ -482,7 +480,7 @@ a {
     position: absolute;
     right: 20px;
     top: 33px;
-    color: #536176;
+    color: #7d8ba0;
     font-size: 9px
 }
 
@@ -523,7 +521,7 @@ a {
 
 .steps article>small {
     font-size: 10px;
-    color: var(--blue);
+    color: #1f6fd0;
     font-weight: 700;
     letter-spacing: 1px
 }
@@ -536,7 +534,7 @@ a {
 .steps p {
     font-size: 12px;
     line-height: 1.8;
-    color: #737f90;
+    color: #687386;
     max-width: 210px
 }
 
@@ -606,7 +604,7 @@ a {
 .contact-box p {
     font-size: 13px;
     line-height: 1.8;
-    color: #687386
+    color: #5f6a7b
 }
 
 .contact-box .button {
@@ -615,7 +613,7 @@ a {
 
 .contact-box>small {
     display: block;
-    color: #8a94a3;
+    color: #5f6a7b;
     font-size: 10px;
     line-height: 1.5
 }
@@ -685,7 +683,7 @@ a {
     padding-top: 18px;
     display: flex;
     justify-content: space-between;
-    color: #69788d;
+    color: #6f7f95;
     font-size: 9px;
     letter-spacing: .5px
 }
@@ -966,7 +964,7 @@ a {
 .content-page .page-lead {
     font-size: 17px;
     line-height: 1.8;
-    color: #687386;
+    color: #9aa9bd;
     max-width: 780px
 }
 
@@ -985,7 +983,7 @@ a {
 .content-page li {
     font-size: 14px;
     line-height: 1.9;
-    color: var(--muted);
+    color: #9aa9bd;
     max-width: 850px
 }
 
@@ -998,6 +996,16 @@ a {
     gap: 12px;
     flex-wrap: wrap;
     margin-top: 28px
+}
+
+/* Em página de fundo escuro o botão sem preenchimento herda texto claro;
+   sem isto o texto escuro do corpo some no navy. */
+.content-page .button {
+    color: #fff
+}
+
+.content-page .button:not(.primary) {
+    border: 1px solid rgba(150, 175, 220, .45)
 }
 
 .page-hero {
@@ -1110,12 +1118,12 @@ a {
 
 .cookie-note {
     font-size: 11px;
-    color: #8490a0;
+    color: #5f6a7b;
     margin-top: 9px
 }
 
 .content-page p a {
-    color: var(--blue);
+    color: #5aa2f5;
     text-decoration: underline
 }
 

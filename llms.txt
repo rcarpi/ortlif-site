@@ -5,42 +5,42 @@
 A ORTLIF automatiza os processos da sua empresa um por vez, até a rotina ficar mais fácil — cobrança, status, agenda, relatório — com software sob medida, automação e integração em linguagem simples e atendimento 100% remoto, sem trocar tudo de uma vez. Simplificando o complexo.
 
 ## Site institucional
-- https://ortlif.com.br/ — Automatizamos os processos da sua empresa um por vez, até a rotina ficar mais fácil: software, automação e integração.
-- https://ortlif.com.br/sobre/ — Público: pequenas e médias empresas de todo o Brasil, com atendimento 100% remoto. Método em 4 etapas.
-- https://ortlif.com.br/contato/ — WhatsApp e e-mail. Conte qual tarefa você faz um por um.
-- https://ortlif.com.br/checklist/ — 10 tarefas manuais que dá para automatizar e tirar da mão esta semana, uma por vez: conferir pagamento, responder status, redigitar o pedido em várias telas, avisar cliente, montar relatório, atualizar estoque, lembrar o retorno do orçamento, emitir documento, confirmar agenda e ser a ponte entre sistemas. Por onde começar: some as horas por semana de cada uma e comece pela mais cara, sem trocar tudo de uma vez.
+- [ORTLIF](https://ortlif.com.br/): Automatizamos os processos da sua empresa um por vez, até a rotina ficar mais fácil: software, automação e integração.
+- [Sobre a ORTLIF](https://ortlif.com.br/sobre/): Público: pequenas e médias empresas de todo o Brasil, com atendimento 100% remoto. Método em 4 etapas.
+- [Contato](https://ortlif.com.br/contato/): WhatsApp e e-mail. Conte qual tarefa você faz um por um.
+- [10 tarefas manuais que dá para tirar da mão esta semana](https://ortlif.com.br/checklist/): 10 tarefas manuais que dá para automatizar e tirar da mão esta semana, uma por vez: conferir pagamento, responder status, redigitar o pedido em várias telas, avisar cliente, montar relatório, atualizar estoque, lembrar o retorno do orçamento, emitir documento, confirmar agenda e ser a ponte entre sistemas. Por onde começar: some as horas por semana de cada uma e comece pela mais cara, sem trocar tudo de uma vez.
 
 ## Serviços
-- https://ortlif.com.br/servicos/engenharia-de-software/ — Software sob medida para uma tarefa concreta da operação.
-- https://ortlif.com.br/servicos/integracao-de-sistemas/ — Integração entre sistemas que não se conversam.
-- https://ortlif.com.br/servicos/automacao-inteligente/ — Automação de tarefas manuais feitas um por um.
-- https://ortlif.com.br/servicos/cloud-e-evolucao/ — Arquitetura, modernização e sustentação do que já está no ar.
+- [Engenharia de software](https://ortlif.com.br/servicos/engenharia-de-software/): Software sob medida para uma tarefa concreta da operação.
+- [Integração de sistemas](https://ortlif.com.br/servicos/integracao-de-sistemas/): Integração entre sistemas que não se conversam.
+- [Automação inteligente](https://ortlif.com.br/servicos/automacao-inteligente/): Automação de tarefas manuais feitas um por um.
+- [Cloud & evolução](https://ortlif.com.br/servicos/cloud-e-evolucao/): Arquitetura, modernização e sustentação do que já está no ar.
 
 ## Artigos
-- https://ortlif.com.br/artigos/prioridades-de-tecnologia-2027/ — 3 prioridades de tecnologia para planejar 2027. Três perguntas para definir prioridades sem um plano de 50 páginas: trabalho repetido, dados sem proteção e decisões sem número.
-- https://ortlif.com.br/artigos/o-que-e-mvp/ — O que é MVP. MVP é a versão mais simples que já resolve o problema principal e permite aprender com o uso real. Veja um exemplo e como definir o seu.
-- https://ortlif.com.br/artigos/perguntas-antes-de-contratar-software/ — 7 perguntas antes de contratar desenvolvimento de software. Responsável técnico, primeira entrega, código, mudanças de escopo, manutenção, dados e demonstração: o que perguntar antes de fechar.
-- https://ortlif.com.br/artigos/habitos-de-seguranca/ — 5 hábitos de segurança antes das festas. Backup testado, verificação em duas etapas, senhas únicas, acessos revisados e sistemas atualizados: um checklist para antes do recesso.
-- https://ortlif.com.br/artigos/backup-3-2-1/ — Backup 3-2-1: uma regra simples para não perder dados. Três cópias, dois tipos de armazenamento e uma cópia fora do local. Veja como aplicar e por que testar a restauração.
-- https://ortlif.com.br/artigos/nuvem-ou-servidor-proprio/ — Nuvem ou servidor próprio, em linguagem simples. Os dois guardam e executam os sistemas da empresa. Veja quem cuida do quê, quando cada um costuma fazer sentido e o que não muda.
-- https://ortlif.com.br/artigos/automacao-e-emprego/ — Automação tira o emprego de alguém? O que muda na rotina. A automação costuma assumir tarefas repetitivas. Veja o que muda na rotina da equipe e como conduzir o assunto sem gerar medo.
-- https://ortlif.com.br/artigos/lgpd-o-basico/ — LGPD, o básico. O que é a Lei Geral de Proteção de Dados, o que é dado pessoal e os cuidados de partida. Conteúdo informativo.
-- https://ortlif.com.br/artigos/o-que-automatizar-primeiro/ — Como escolher o que automatizar primeiro. Use um quadro de esforço e impacto para decidir por qual tarefa começar. Veja como avaliar cada eixo, com um exemplo.
-- https://ortlif.com.br/artigos/o-que-e-nuvem/ — O que é nuvem. Nuvem são computadores de outra empresa que você usa pela internet. Veja o que muda e o que continua sendo responsabilidade sua.
-- https://ortlif.com.br/artigos/5-tarefas-para-automatizar/ — 5 tarefas manuais que dá para automatizar hoje. Lembrete de cobrança, cópia de pedidos, respostas frequentes, relatório semanal e aviso de status: cinco candidatas a automação simples.
-- https://ortlif.com.br/artigos/sistemas-que-nao-conversam/ — Por que os sistemas da empresa não se conversam e o que isso custa. Quando os sistemas não trocam dados, alguém copia e cola entre eles. Veja por que isso acontece, o que custa e por onde começar.
-- https://ortlif.com.br/artigos/o-que-e-erp/ — O que é ERP. ERP reúne vendas, compras, estoque, financeiro e fiscal na mesma base de dados. Veja o que ele faz e o que avaliar antes de adotar.
-- https://ortlif.com.br/artigos/planilha-ou-sistema/ — 5 sinais de que a empresa precisa de um sistema, não de mais uma planilha. Planilha resolve bem no começo. Veja cinco sinais de que ela virou o sistema da empresa e o que fazer antes de escolher uma ferramenta.
-- https://ortlif.com.br/artigos/o-que-e-webhook/ — Webhook: o aviso automático entre sistemas. Webhook é a mensagem que um sistema envia a outro quando algo acontece. Veja a diferença para ficar consultando e os cuidados no uso.
-- https://ortlif.com.br/artigos/o-que-e-api/ — O que é API, explicado como um garçom. API é o jeito combinado de um sistema pedir algo a outro. Veja a comparação com o restaurante e onde isso aparece na empresa.
+- [3 prioridades de tecnologia para planejar 2027](https://ortlif.com.br/artigos/prioridades-de-tecnologia-2027/): Três perguntas para definir prioridades sem um plano de 50 páginas: trabalho repetido, dados sem proteção e decisões sem número.
+- [O que é MVP](https://ortlif.com.br/artigos/o-que-e-mvp/): MVP é a versão mais simples que já resolve o problema principal e permite aprender com o uso real. Veja um exemplo e como definir o seu.
+- [7 perguntas antes de contratar desenvolvimento de software](https://ortlif.com.br/artigos/perguntas-antes-de-contratar-software/): Responsável técnico, primeira entrega, código, mudanças de escopo, manutenção, dados e demonstração: o que perguntar antes de fechar.
+- [5 hábitos de segurança antes das festas](https://ortlif.com.br/artigos/habitos-de-seguranca/): Backup testado, verificação em duas etapas, senhas únicas, acessos revisados e sistemas atualizados: um checklist para antes do recesso.
+- [Backup 3-2-1: uma regra simples para não perder dados](https://ortlif.com.br/artigos/backup-3-2-1/): Três cópias, dois tipos de armazenamento e uma cópia fora do local. Veja como aplicar e por que testar a restauração.
+- [Nuvem ou servidor próprio, em linguagem simples](https://ortlif.com.br/artigos/nuvem-ou-servidor-proprio/): Os dois guardam e executam os sistemas da empresa. Veja quem cuida do quê, quando cada um costuma fazer sentido e o que não muda.
+- [Automação tira o emprego de alguém? O que muda na rotina](https://ortlif.com.br/artigos/automacao-e-emprego/): A automação costuma assumir tarefas repetitivas. Veja o que muda na rotina da equipe e como conduzir o assunto sem gerar medo.
+- [LGPD, o básico](https://ortlif.com.br/artigos/lgpd-o-basico/): O que é a Lei Geral de Proteção de Dados, o que é dado pessoal e os cuidados de partida. Conteúdo informativo.
+- [Como escolher o que automatizar primeiro](https://ortlif.com.br/artigos/o-que-automatizar-primeiro/): Use um quadro de esforço e impacto para decidir por qual tarefa começar. Veja como avaliar cada eixo, com um exemplo.
+- [O que é nuvem](https://ortlif.com.br/artigos/o-que-e-nuvem/): Nuvem são computadores de outra empresa que você usa pela internet. Veja o que muda e o que continua sendo responsabilidade sua.
+- [5 tarefas manuais que dá para automatizar hoje](https://ortlif.com.br/artigos/5-tarefas-para-automatizar/): Lembrete de cobrança, cópia de pedidos, respostas frequentes, relatório semanal e aviso de status: cinco candidatas a automação simples.
+- [Por que os sistemas da empresa não se conversam e o que isso custa](https://ortlif.com.br/artigos/sistemas-que-nao-conversam/): Quando os sistemas não trocam dados, alguém copia e cola entre eles. Veja por que isso acontece, o que custa e por onde começar.
+- [O que é ERP](https://ortlif.com.br/artigos/o-que-e-erp/): ERP reúne vendas, compras, estoque, financeiro e fiscal na mesma base de dados. Veja o que ele faz e o que avaliar antes de adotar.
+- [5 sinais de que a empresa precisa de um sistema, não de mais uma planilha](https://ortlif.com.br/artigos/planilha-ou-sistema/): Planilha resolve bem no começo. Veja cinco sinais de que ela virou o sistema da empresa e o que fazer antes de escolher uma ferramenta.
+- [Webhook: o aviso automático entre sistemas](https://ortlif.com.br/artigos/o-que-e-webhook/): Webhook é a mensagem que um sistema envia a outro quando algo acontece. Veja a diferença para ficar consultando e os cuidados no uso.
+- [O que é API, explicado como um garçom](https://ortlif.com.br/artigos/o-que-e-api/): API é o jeito combinado de um sistema pedir algo a outro. Veja a comparação com o restaurante e onde isso aparece na empresa.
 
 ## Técnico
-- https://ortlif.com.br/tecnico/regex-backtracking-redos/ — Quando uma regex derruba o serviço: backtracking catastrófico. Como um padrão aparentemente inocente faz o tempo de execução crescer de forma exponencial, o que muda por linguagem e como reduzir o risco.
-- https://ortlif.com.br/tecnico/regex-o-essencial/ — Regex: as cinco peças que aparecem em quase toda expressão. Âncoras, classes, quantificadores, grupos e alternância, com um exemplo testado em log e as diferenças entre motores de regex.
+- [Quando uma regex derruba o serviço: backtracking catastrófico](https://ortlif.com.br/tecnico/regex-backtracking-redos/): Como um padrão aparentemente inocente faz o tempo de execução crescer de forma exponencial, o que muda por linguagem e como reduzir o risco.
+- [Regex: as cinco peças que aparecem em quase toda expressão](https://ortlif.com.br/tecnico/regex-o-essencial/): Âncoras, classes, quantificadores, grupos e alternância, com um exemplo testado em log e as diferenças entre motores de regex.
 
 ## Contato
-- E-mail: contato@ortlif.com.br
-- WhatsApp: https://wa.me/5511974890296
+- E-mail: [contato@ortlif.com.br](mailto:contato@ortlif.com.br)
+- WhatsApp: [wa.me/5511974890296](https://wa.me/5511974890296)
 
 ## Identidade
 - Slogan: Simplificando o complexo.
