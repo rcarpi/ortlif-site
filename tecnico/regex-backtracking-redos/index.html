@@ -239,7 +239,7 @@
             <p class="migalha"><a href="/tecnico/">Técnico</a> / <a href="/tecnico/#engenharia-na-pratica">Engenharia na prática</a></p>
             <h1>Quando uma regex derruba o serviço: backtracking catastrófico</h1>
             <p class="page-lead">Como um padrão aparentemente inocente faz o tempo de execução crescer de forma exponencial, o que muda por linguagem e como reduzir o risco.</p>
-            <p class="meta"><span>Publicado em 10/12/2026</span><span>3 min de leitura</span><span>2 de 2 na trilha</span></p>
+            <p class="meta"><span>Publicado em 10/12/2026</span><span>3 min de leitura</span><span>2 de 3 na trilha</span></p>
             </div>
             <figure class="slides carrossel">
             <div class="trilho" tabindex="0" role="group" aria-roledescription="carrossel" aria-label="Slides do post"><img src="capa.png" alt="Quando uma regex derruba o serviço" width="1080" height="1350"><img src="slide-2.png" alt="O problema: em motores com backtracking, certos padrões testam um número exponencial de caminhos antes de falhar." width="1080" height="1350"><img src="slide-3.png" alt="O exemplo: ^(a+)+$ contra aaaa...! leva 556 ms com 24 letras e 2.076 ms com 26 no Python 3.13. A expressão ^a+$ leva menos de 0,01 ms." width="1080" height="1350" loading="lazy"><img src="slide-4.png" alt="Já aconteceu: lentidões causadas por regex tiraram do ar o Stack Overflow (2016) e a Cloudflare (2019)." width="1080" height="1350" loading="lazy"><img src="slide-5.png" alt="Por motor: Python, PHP e Perl usam backtracking. O RE2 garante tempo linear e não aceita referência a grupos anteriores." width="1080" height="1350" loading="lazy"><img src="slide-6.png" alt="Como reduzir o risco: evite quantificador aninhado, limite o tamanho da entrada, use tempo-limite e, para entrada externa, um motor linear." width="1080" height="1350" loading="lazy"><img src="slide-7.png" alt="Revise as expressões em produção que recebem texto externo. Algum termo ficou obscuro? Comente que a ORTLIF explica." width="1080" height="1350" loading="lazy"></div>
@@ -342,7 +342,7 @@
             <ul><li><a href="https://arxiv.org/html/2406.11618v3">SoK: A Literature and Engineering Review of Regular Expression Denial of Service (arXiv)</a></li><li><a href="https://www.wikipedia.org/wiki/ReDoS">ReDoS (Wikipedia)</a></li></ul>
             <div class="leitura" hidden><button type="button" class="marcar" data-slug="regex-backtracking-redos">Marcar como lido</button><span role="status">Fica salvo só neste navegador.</span></div>
             <nav class="seguir" aria-label="Continue lendo">
-            <a class="proximo" href="/tecnico/regex-o-essencial/"><img src="../regex-o-essencial/capa.png" alt="" width="1080" height="1350" loading="lazy"><span><small>Voltar ao começo da trilha</small> <strong>Regex: as cinco peças que aparecem em quase toda expressão</strong></span></a>
+            <a class="proximo" href="/tecnico/https-handshake-tls-1-3/"><img src="../https-handshake-tls-1-3/capa.png" alt="" width="1080" height="1350" loading="lazy"><span><small>Próximo nesta trilha</small> <strong>HTTPS por dentro: o handshake do TLS 1.3, mensagem por mensagem</strong></span></a>
             <p><a href="/tecnico/regex-o-essencial/">Anterior: Regex: as cinco peças que aparecem em quase toda expressão</a></p>
             <p><a href="/tecnico/">Ver todos os artigos</a></p>
             </nav>
