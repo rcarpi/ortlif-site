@@ -239,7 +239,7 @@
             <p class="migalha"><a href="/tecnico/">Técnico</a> / <a href="/tecnico/#engenharia-na-pratica">Engenharia na prática</a></p>
             <h1>Cron ou systemd timer: como escolher para tarefas agendadas</h1>
             <p class="page-lead">Diferenças entre cron e systemd timers em execuções perdidas, logs, aviso de falha e sobreposição, com exemplos prontos.</p>
-            <p class="meta"><span>Publicado em 29/12/2026</span><span>2 min de leitura</span><span>6 de 7 na trilha</span></p>
+            <p class="meta"><span>Publicado em 29/12/2026</span><span>2 min de leitura</span><span>6 de 9 na trilha</span></p>
             </div>
             <figure class="slides carrossel">
             <div class="trilho" tabindex="0" role="group" aria-roledescription="carrossel" aria-label="Slides do post"><img src="capa.png" alt="Cron ou systemd timer?" width="1080" height="1350"><img src="slide-2.png" alt="Cron: uma linha por tarefa, funciona em qualquer Unix. Se a máquina estiver desligada no horário, a execução é perdida." width="1080" height="1350"><img src="slide-3.png" alt="systemd timer: dois arquivos, .timer e .service. Com Persistent=true, recupera a execução perdida quando a máquina liga." width="1080" height="1350" loading="lazy"><img src="slide-4.png" alt="Logs: o timer registra no journal (journalctl -u). No cron, redirecione a saída para um arquivo." width="1080" height="1350" loading="lazy"><img src="slide-5.png" alt="Falha: o cron manda a saída por e-mail ao MAILTO. No systemd, use OnFailure= para acionar um alerta." width="1080" height="1350" loading="lazy"><img src="slide-6.png" alt="Sobreposição: no cron, flock -n impede que a tarefa comece enquanto a anterior ainda roda." width="1080" height="1350" loading="lazy"><img src="slide-7.png" alt="Cron para o simples e portátil; timer para recuperar execuções, logs e dependências. Algum termo ficou obscuro? Comente que a ORTLIF explica." width="1080" height="1350" loading="lazy"></div>
@@ -353,7 +353,7 @@ ExecStart=/usr/local/bin/backup.sh</code></pre>
             <ul><li><a href="https://wiki.archlinux.org/title/Systemd_timer">systemd timer (ArchWiki)</a></li><li><a href="https://wiki.archlinux.org/index.php/Systemd/Timers">systemd/Timers (ArchWiki)</a></li><li><a href="https://wiki.archlinux.org/title/Systemd/cron_functionality">Systemd/cron functionality (ArchWiki)</a></li></ul>
             <div class="leitura" hidden><button type="button" class="marcar" data-slug="cron-ou-systemd-timer">Marcar como lido</button><span role="status">Fica salvo só neste navegador.</span></div>
             <nav class="seguir" aria-label="Continue lendo">
-            <a class="proximo" href="/tecnico/checklist-tarefa-agendada-equipe/"><img src="../checklist-tarefa-agendada-equipe/capa.png" alt="" width="1080" height="1350" loading="lazy"><span><small>Próximo nesta trilha</small> <strong>Tarefas agendadas em equipe: o checklist de configuração</strong></span></a>
+            <a class="proximo" href="/tecnico/erros-silenciosos-php/"><img src="../erros-silenciosos-php/capa.png" alt="" width="1080" height="1350" loading="lazy"><span><small>Próximo nesta trilha</small> <strong>Erros silenciosos em PHP: quando o aviso não vira exceção</strong></span></a>
             <p><a href="/tecnico/inspecionar-protocolos-na-pratica/">Anterior: Como inspecionar HTTPS, FTPS e SFTP na linha de comando</a></p>
             <p><a href="/tecnico/">Ver todos os artigos</a></p>
             </nav>

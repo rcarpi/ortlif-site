@@ -35,7 +35,9 @@ A ORTLIF automatiza os processos da sua empresa um por vez, até a rotina ficar 
 - [O que é API, explicado como um garçom](https://ortlif.com.br/artigos/o-que-e-api/): API é o jeito combinado de um sistema pedir algo a outro. Veja a comparação com o restaurante e onde isso aparece na empresa.
 
 ## Técnico
+- [Validação em camadas: cliente, servidor e banco](https://ortlif.com.br/tecnico/validacao-em-camadas/): Por que validar no navegador não basta, o que checar no servidor e quais restrições o banco precisa impor como última linha.
 - [Tarefas agendadas em equipe: o checklist de configuração](https://ortlif.com.br/tecnico/checklist-tarefa-agendada-equipe/): Dono, fuso, trava, log e alerta de falha e de silêncio: o que registrar em toda tarefa recorrente para ela não virar incidente.
+- [Erros silenciosos em PHP: quando o aviso não vira exceção](https://ortlif.com.br/tecnico/erros-silenciosos-php/): Por que warnings, notices e retornos falsos passam sem alerta em PHP, e como configurar log, error handler e exceções para não perder falhas.
 - [Cron ou systemd timer: como escolher para tarefas agendadas](https://ortlif.com.br/tecnico/cron-ou-systemd-timer/): Diferenças entre cron e systemd timers em execuções perdidas, logs, aviso de falha e sobreposição, com exemplos prontos.
 - [Como inspecionar HTTPS, FTPS e SFTP na linha de comando](https://ortlif.com.br/tecnico/inspecionar-protocolos-na-pratica/): curl, openssl, ssh e tcpdump para ver o que cada lado diz em uma conexão, o que uma captura mostra e quais cuidados tomar.
 - [SFTP, FTPS e FTP: três protocolos, três modelos](https://ortlif.com.br/tecnico/sftp-ftps-ftp-diferencas/): Criptografia, portas, canais de dados e firewall em cada um, o motivo de o SFTP não ter RFC e qual escolher em uma integração nova.
