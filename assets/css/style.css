@@ -1257,3 +1257,96 @@ a {
     margin: 26px 0 8px;
     color: var(--gray)
 }
+
+/* Efeitos visuais sutis (30/12/2026): apenas CSS/JS leve, sem bibliotecas e sem layout shift.
+   1) foco visível; 2) revelação no scroll; 3) elevação no hover;
+   4) pulso do indicador de status; 5) sublinhado animado de links. */
+
+/* 1. Foco visível consistente para navegação por teclado */
+.header a:focus-visible,
+.footer a:focus-visible,
+.content-page a:focus-visible,
+.content-page button:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 3px;
+    border-radius: 3px
+}
+
+/* 2. Revelação discreta ao entrar na viewport (opacity e transform não alteram layout) */
+.reveal-ready .reveal-item {
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity .45s ease, transform .45s ease
+}
+
+.reveal-ready .reveal-item.in-view {
+    opacity: 1;
+    transform: none
+}
+
+/* 3. Elevação leve no hover de cartões de solução e de artigos */
+.solution-card,
+.content-page .cartao {
+    transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease
+}
+
+.solution-card:hover,
+.content-page .cartao:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 32px rgba(45, 140, 255, .12)
+}
+
+/* 4. Pulso discreto do ponto "Sistemas conectados" */
+@keyframes ortlif-pulso {
+    0%, 100% { opacity: 1; box-shadow: 0 0 10px #48d6a1 }
+    50% { opacity: .65; box-shadow: 0 0 4px #48d6a1 }
+}
+
+.status-card i {
+    animation: ortlif-pulso 3.2s ease-in-out infinite
+}
+
+/* 5. Sublinhado animado nos links de navegação e links inline */
+.nav a:not(.nav-cta),
+.inline-link {
+    position: relative
+}
+
+.nav a:not(.nav-cta)::after,
+.inline-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -4px;
+    height: 1px;
+    background: var(--blue);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .22s ease;
+    pointer-events: none
+}
+
+.nav a:not(.nav-cta):hover::after,
+.nav a:not(.nav-cta):focus-visible::after,
+.inline-link:hover::after,
+.inline-link:focus-visible::after {
+    transform: scaleX(1)
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto }
+    .reveal-ready .reveal-item,
+    .reveal-ready .reveal-item.in-view,
+    .solution-card,
+    .content-page .cartao,
+    .primary:hover {
+        opacity: 1;
+        transform: none;
+        transition: none
+    }
+    .status-card i { animation: none }
+    .nav a:not(.nav-cta)::after,
+    .inline-link::after { transition: none }
+}
