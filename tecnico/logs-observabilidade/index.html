@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Logs e observabilidade: enxergar o erro antes do cliente | ORTLIF</title>
+<meta name="description" content="Log estruturado, contexto e alerta: como registrar o que o sistema fez para diagnosticar falhas em minutos, sem depender de print de tela do cliente.">
+<link rel="canonical" href="https://ortlif.com.br/tecnico/logs-observabilidade/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="ORTLIF">
+<meta property="og:title" content="Logs e observabilidade: enxergar o erro antes do cliente">
+<meta property="og:description" content="Log estruturado, contexto e alerta para diagnosticar falhas em minutos.">
+<meta property="og:url" content="https://ortlif.com.br/tecnico/logs-observabilidade/">
+<meta property="og:image" content="https://ortlif.com.br/assets/img/ortlif-logo-share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="stylesheet" href="https://ortlif.com.br/assets/css/style.css?v=20261231-2">
+<style>.content-page.artigo{overflow-x:clip}.artigo-cab,.artigo-corpo{max-width:66ch}.artigo-cab .migalha{margin:0;font-size:14px}.artigo-cab .meta{display:flex;flex-wrap:wrap;gap:4px 20px;margin:14px 0 0;font-size:14px}.artigo-cab h1{margin:10px 0 18px;font-size:clamp(32px,3.6vw,48px);line-height:1.12;letter-spacing:-1.5px}.artigo-corpo h2{font-size:22px;margin-top:36px}.artigo-corpo p,.artigo-corpo li{font-size:16px;line-height:1.8}.artigo code{padding:1px 6px;border-radius:4px;background:rgba(45,140,255,.14);font-size:.92em}.artigo pre{margin:18px 0;padding:16px 18px;border:1px solid rgba(150,175,220,.24);border-radius:10px;background:rgba(6,12,24,.7);overflow-x:auto}.artigo pre code{padding:0;background:none;font-size:14px;line-height:1.6}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Logs e observabilidade: enxergar o erro antes do cliente","inLanguage":"pt-BR","datePublished":"2026-12-31","author":{"@type":"Organization","name":"ORTLIF"},"mainEntityOfPage":"https://ortlif.com.br/tecnico/logs-observabilidade/"}</script>
+</head>
+<body id="top">
+<a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+<header class="site-header"><div class="container header-inner">
+<a class="brand" href="https://ortlif.com.br/" aria-label="ORTLIF — página inicial"><img src="https://ortlif.com.br/assets/img/ortlif-logo-horizontal-dark.png" alt="ORTLIF" width="160" height="44"></a>
+<button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="main-nav"><span></span><span></span><span></span></button>
+<nav class="nav" id="main-nav" aria-label="Menu principal">
+<a href="https://ortlif.com.br/#solucoes">Soluções</a><a href="https://ortlif.com.br/#como-trabalhamos">Como trabalhamos</a><a href="https://ortlif.com.br/#casos">Casos</a><a href="https://ortlif.com.br/artigos/">Artigos</a><a class="nav-cta" href="https://ortlif.com.br/contato/">Falar com a ORTLIF</a>
+</nav></div></header>
+<main id="conteudo" class="content-page artigo"><div class="container">
+<div class="artigo-cab">
+<p class="migalha"><a href="https://ortlif.com.br/tecnico/">Técnico</a> · Observabilidade</p>
+<h1>Logs e observabilidade: enxergar o erro antes do cliente</h1>
+<p class="page-lead">Quando algo quebra em produção, a primeira pergunta não deveria ser “o que o cliente viu?”, e sim “o que o sistema registrou?”. Log bom transforma um relato vago em diagnóstico em minutos.</p>
+<p class="meta"><span>31 de dezembro de 2026</span><span>Leitura de 5 minutos</span></p>
+</div>
+<div class="artigo-corpo">
+<h2>O problema: erro sem rastro</h2>
+<p>Automação que roda sozinha — sincronização, importação, envio, cobrança — falha em silêncio quando ninguém está olhando. Sem registro, a equipe descobre pelo cliente, dias depois, e reconstrói o caso de memória. O custo não é só o conserto: é a confiança.</p>
+<h2>Log estruturado, não texto solto</h2>
+<p>Registrar em campos pesquisáveis (JSON ou equivalente) permite filtrar por cliente, pedido, integração e tipo de erro sem ler arquivo na mão. Cada evento relevante carrega contexto suficiente para reproduzir o caso:</p>
+<pre><code>{"ts":"2026-12-31T17:25:00-03:00","nivel":"erro",
+ "evento":"sincronizacao_falhou","cliente_id":123,
+ "pedido_id":4567,"tentativa":3,
+ "erro":"timeout na API do ERP","duracao_ms":30012}</code></pre>
+<ul>
+<li><strong>Quando:</strong> data e hora com fuso, sempre.</li>
+<li><strong>Quem e o quê:</strong> IDs do cliente, do registro e da integração — nunca senha, token ou dado sensível.</li>
+<li><strong>Resultado:</strong> sucesso, falha, tentativa e tempo de execução.</li>
+<li><strong>Correlação:</strong> um identificador por execução para juntar todos os passos do mesmo fluxo.</li>
+</ul>
+<h2>Observabilidade é o conjunto, não o arquivo</h2>
+<p>Log é uma das três pernas. Métricas mostram tendência (quantas falhas por hora, tempo médio de sincronização) e alertas avisam antes do cliente: taxa de erro acima do normal, fila parada, job que não rodou no horário. Sem alerta, log vira arquivo morto que ninguém lê.</p>
+<h2>O mínimo viável</h2>
+<ul>
+<li>Registrar início, fim e erro de cada automação, com contexto.</li>
+<li>Guardar por tempo definido e rotacionar, para o disco não virar o próximo incidente.</li>
+<li>Alertar em canal que alguém realmente vê, com link para o registro.</li>
+<li>Revisar os erros mais frequentes toda semana e eliminar a causa, não o sintoma.</li>
+</ul>
+<h2>Conclusão</h2>
+<p>Observabilidade não é ferramenta cara: é o hábito de deixar rastro pesquisável e ser avisado. Quem automatiza sem log está trocando trabalho manual por risco silencioso. Se a sua operação depende de integrações e rotinas automáticas, <a href="https://ortlif.com.br/contato/">fale com a ORTLIF</a> — a gente coloca o rastro antes do próximo erro.</p>
+<p><a href="https://ortlif.com.br/tecnico/">← Voltar para a área técnica</a></p>
+</div>
+</div></main>
+<footer class="footer"><div class="container footer-top">
+<a class="brand" href="https://ortlif.com.br/"><img src="https://ortlif.com.br/assets/img/ortlif-logo-horizontal-dark.png" alt="ORTLIF" width="160" height="44"></a>
+<p>Simplificando o complexo.</p>
+<nav class="footer-social" aria-label="Redes sociais da ORTLIF">
+<a href="https://www.instagram.com/ortlif2026/" target="_blank" rel="noopener">Instagram</a>
+<a href="https://www.facebook.com/people/Ortlif/61591528266260/" target="_blank" rel="noopener">Facebook</a>
+<a href="https://www.linkedin.com/company/ortlif/" target="_blank" rel="noopener">LinkedIn</a>
+<a href="https://www.tiktok.com/@ortlif8" target="_blank" rel="noopener">TikTok</a>
+<a href="https://www.youtube.com/@ortlif2026" target="_blank" rel="noopener">YouTube</a>
+</nav>
+<nav aria-label="Links do rodapé"><a href="https://ortlif.com.br/privacidade/">Privacidade</a> <a href="https://ortlif.com.br/termos/">Termos</a> <a href="https://ortlif.com.br/cookies/">Cookies</a> <a href="https://ortlif.com.br/consentimento/">Preferências de cookies</a></nav>
+</div></footer>
+<script src="/assets/js/main.js" defer></script>
+</body>
+</html>
