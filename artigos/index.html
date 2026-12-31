@@ -27,7 +27,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://ortlif.com.br/assets/css/style.css?v=20261230-1">
+    <link rel="stylesheet" href="https://ortlif.com.br/assets/css/style.css?v=20261231-1">
     <style>
 /* Lista e artigo */
 .artigo p, .artigo li { color: #b6c0d0; font-size: 16px; }
@@ -56,8 +56,9 @@
 .artigo-cab { grid-area: cab; }
 .artigo-corpo { grid-area: corpo; }
 .content-page .artigo-cab > *, .content-page .artigo-corpo > * { max-width: 66ch; }
-.content-page .artigo-cab .migalha { margin: 0; font-size: 13px; color: #8d9bb0; }
-.content-page .artigo-cab .meta { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 14px 0 0; font-size: 13px; color: #8d9bb0; }
+.content-page .artigo-cab .migalha { margin: 0; font-size: 14px; color: #9aa9bd; }
+.content-page .artigo-cab .migalha a { display: inline-flex; align-items: center; min-height: 44px; }
+.content-page .artigo-cab .meta { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 14px 0 0; font-size: 14px; color: #9aa9bd; }
 .content-page .artigo-cab h1 { max-width: 22ch; margin: 10px 0 18px; font-size: clamp(32px, 3.6vw, 48px); line-height: 1.12; letter-spacing: -1.5px; text-wrap: balance; }
 .content-page .artigo-cab .page-lead { margin: 0 0 8px; font-size: 18px; line-height: 1.7; color: #dbe2ee; }
 .content-page .artigo-corpo h2 { font-size: 22px; line-height: 1.35; text-wrap: balance; }
@@ -76,7 +77,7 @@
 .carrossel.ativo .trilho::-webkit-scrollbar { display: none; }
 .carrossel.ativo .trilho.arrastando { cursor: grabbing; scroll-snap-type: none; }
 
-.controles { display: flex; align-items: center; justify-content: space-between; margin-top: 14px; font-size: 13px; color: #b6c0d0; font-variant-numeric: tabular-nums; }
+.controles { display: flex; align-items: center; justify-content: space-between; margin-top: 14px; font-size: 14px; color: #b6c0d0; font-variant-numeric: tabular-nums; }
 .controles[hidden] { display: none; }
 .controles button { width: 44px; height: 44px; border: 1px solid rgba(150, 175, 220, .35); border-radius: 50%; background: transparent; color: #fff; font: 24px/1 var(--font); cursor: pointer; transition: background-color .2s, border-color .2s, transform .1s; }
 .controles button:hover { background: rgba(45, 140, 255, .18); border-color: var(--blue); }
@@ -91,20 +92,21 @@
 
 /* Botões e foco, na lista, no artigo e no 404 */
 .artigo [hidden] { display: none !important; }
-.content-page.artigo a.button { color: #fff; text-decoration: none; }
+.content-page.artigo a.button { text-decoration: none; }
+.content-page.artigo a.button:not(.primary) { color: #fff; }
 .content-page.artigo a.secundario { border: 1px solid rgba(150, 175, 220, .35); }
 .content-page.artigo a.secundario:hover { border-color: var(--blue); }
 .artigo a:focus-visible, .artigo button:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
-.leitura button, .resumo button { min-height: 44px; padding: 0 18px; border: 1px solid rgba(150, 175, 220, .35); border-radius: 4px; background: transparent; color: #fff; font: 600 13px var(--font); cursor: pointer; }
+.leitura button, .resumo button { min-height: 44px; padding: 0 18px; border: 1px solid rgba(150, 175, 220, .35); border-radius: 4px; background: transparent; color: #fff; font: 600 14px var(--font); cursor: pointer; }
 .leitura button:hover, .resumo button:hover { border-color: var(--blue); background: rgba(45, 140, 255, .18); }
 
 /* Fim do artigo: marcar como lido e o que ler em seguida */
-.leitura { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: 40px 0 20px; font-size: 13px; color: #8d9bb0; }
+.leitura { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: 40px 0 20px; font-size: 14px; color: #9aa9bd; }
 .seguir { margin-top: 24px; }
 .artigo a.proximo { display: flex; align-items: center; gap: 18px; padding: 14px; border: 1px solid rgba(150, 175, 220, .24); border-radius: 12px; text-decoration: none; transition: border-color .2s, background-color .2s; }
 .artigo a.proximo:hover { border-color: var(--blue); background: rgba(45, 140, 255, .08); }
 .proximo img { width: 76px; height: auto; border-radius: 6px; }
-.proximo small { display: block; font-size: 12px; color: #8d9bb0; }
+.proximo small { display: block; font-size: 14px; color: #9aa9bd; }
 .proximo strong { display: block; margin-top: 4px; font-size: 17px; line-height: 1.4; color: var(--gray); }
 
 /* Lista: destaque, trilhas e cartões */
@@ -113,7 +115,7 @@
 .content-page .destaque h2 { margin: 0 0 10px; font-size: 14px; color: #7db8ff; }
 .content-page .destaque .nome { margin: 0 0 12px; font-size: clamp(22px, 2.8vw, 34px); line-height: 1.25; font-weight: 600; color: var(--gray); text-wrap: balance; }
 .content-page .destaque .linha { max-width: 62ch; margin: 0 0 8px; }
-.content-page .destaque .tempo { margin: 0 0 20px; font-size: 13px; color: #8d9bb0; }
+.content-page .destaque .tempo { margin: 0 0 20px; font-size: 14px; color: #9aa9bd; }
 .temas { display: flex; flex-wrap: wrap; gap: 10px; }
 .content-page.artigo .temas a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid rgba(150, 175, 220, .3); border-radius: 999px; font-size: 14px; color: var(--gray); text-decoration: none; }
 .content-page.artigo .temas a:hover { border-color: var(--blue); }
@@ -122,12 +124,12 @@
 .trilha { margin-top: 58px; }
 .trilha-cab { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 20px; }
 .content-page .trilha h2 { margin: 0; font-size: 24px; }
-.trilha .contagem { font-size: 13px; color: #8d9bb0; font-variant-numeric: tabular-nums; }
+.trilha .contagem { font-size: 14px; color: #9aa9bd; font-variant-numeric: tabular-nums; }
 .content-page .trilha > p { margin: 6px 0 14px; font-size: 15px; }
 /* um traço por artigo, como nos slides: acende o que já foi lido */
 .passos { display: flex; gap: 6px; margin-bottom: 22px; }
 .passos i { width: 32px; height: 4px; border-radius: 2px; background: rgba(150, 175, 220, .24); }
-.passos i.feito { background: linear-gradient(90deg, var(--blue), var(--violet)); }
+.passos i.feito { background: var(--blue); }
 
 .content-page .cartoes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 34px 22px; margin: 0; padding: 0; list-style: none; }
 .content-page .cartoes li { max-width: none; }
@@ -136,9 +138,9 @@
 .cartao:hover img { border-color: var(--blue); opacity: 1; }
 .content-page .cartao h3 { margin: 12px 0 6px; font-size: 15px; line-height: 1.4; color: var(--gray); }
 .cartao:hover h3 { text-decoration: underline; text-underline-offset: 3px; }
-.content-page .cartao p { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; margin: 0 0 6px; font-size: 13px; line-height: 1.6; }
-.cartao .tempo { font-size: 12px; color: #8d9bb0; }
-.cartao .lido { display: inline-block; margin-left: 10px; padding: 2px 10px; border-radius: 999px; background: var(--blue); color: #06101f; font-size: 12px; font-weight: 700; }
+.content-page .cartao p { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; margin: 0 0 6px; font-size: 14px; line-height: 1.6; }
+.cartao .tempo { font-size: 14px; color: #9aa9bd; }
+.cartao .lido { display: inline-block; margin-left: 10px; padding: 2px 10px; border-radius: 999px; background: var(--blue); color: var(--navy); font-size: 14px; font-weight: 600; }
 .cartao.feito img { opacity: .55; }
 
 @media (max-width: 960px) {
@@ -309,7 +311,7 @@
                 aria-expanded="false" aria-controls="main-nav"><span></span><span></span><span></span></button>
             <nav class="nav" id="main-nav" aria-label="Navegação principal"><a href="https://ortlif.com.br/#solucoes">Soluções</a><a
                     href="https://ortlif.com.br/#metodo">Como trabalhamos</a><a href="https://ortlif.com.br/sobre/">Sobre</a><a href="/artigos/">Artigos</a><a href="/tecnico/">Técnico</a><a class="nav-cta"
-                    href="https://ortlif.com.br/contato/">Fale com a ORTLIF <span>↗</span></a></nav>
+                    href="/checklist/">Conta qual tarefa você faz um por um <span>↗</span></a></nav>
         </div>
     </header>
     <main class="content-page artigo">
