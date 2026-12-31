@@ -1031,6 +1031,10 @@ a {
 
 /* Em página de fundo escuro o botão sem preenchimento herda texto claro;
    sem isto o texto escuro do corpo some no navy. O primário mantém o azul sólido. */
+.content-page .button.primary {
+    color: var(--navy)
+}
+
 .content-page .button:not(.primary) {
     color: #fff;
     border: 1px solid rgba(150, 175, 220, .45)
